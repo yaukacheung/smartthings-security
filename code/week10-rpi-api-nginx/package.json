@@ -1,0 +1,17 @@
+{
+  "name": "rpi-sensor-api-starter",
+  "version": "1.0.0",
+  "description": "Week 10 Starter: Insecure vs. Hardened Raspberry Pi Hapi.js + MongoDB Sensor API",
+  "main": "secure-server.js",
+  "scripts": {
+    "start:insecure": "node insecure-server.js",
+    "start:secure": "node secure-server.js"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@hapi/hapi": "^21.4.7",
+    "dotenv": "^16.4.5",
+    "joi": "^17.13.3",
+    "mongoose": "^8.8.0"
+  }
+}
