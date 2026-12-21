@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Appendix B: Hardware, Raspberry Pi, and Protocol Tooling Reference — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html" class="active">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="appendix-b-hardware-raspberry-pi-and-protocol-tooling-reference">Appendix B: Hardware, Raspberry Pi, and Protocol Tooling Reference</h1>
+<div class="table-wrap"><table><thead><tr>
+<th>Domain</th>
+<th>Tool</th>
+<th>Primary Use Case</th>
+</tr></thead><tbody>
+<tr><td>Raspberry Pi Edge</td><td>Raspberry Pi Imager, <code>raspi-config</code>, <code>fail2ban</code>, <code>ufw</code></td><td>Flashing Raspberry Pi OS, enabling SSH, firewalling, and blocking brute-force logins</td></tr>
+<tr><td>Raspberry Pi GPIO</td><td><code>RPi.GPIO</code>, <code>gpiozero</code>, Flask (behind NGINX)</td><td>Controlling GPIO pins (BCM/BOARD) and hardening local web actuation interfaces</td></tr>
+<tr><td>IoT APIs &amp; Proxy</td><td>Node.js, Hapi.js 21.x, Express.js, Joi, Helmet.js, NGINX</td><td>Building hardened RPi sensor APIs with MongoDB/Mongoose, JWT auth, rate limits, TLS, and <code>/heartbeat</code></td></tr>
+<tr><td>Hardware Debug</td><td>OpenOCD + <code>gdb-multiarch</code>, <code>minicom</code> / <code>picocom</code></td><td>JTAG/SWD boundary access, UART serial console capture, and internal flash readout</td></tr>
+<tr><td>Logic &amp; Flash</td><td>PulseView (<code>sigrok</code>), <code>flashrom</code></td><td>Decoding UART baud rates, SPI/I2C bus sniffing, and external SPI NOR flash dumps</td></tr>
+<tr><td>Firmware Static</td><td><code>binwalk</code>, <code>unsquashfs</code>, <code>jefferson</code>, <strong>Firmwalker</strong></td><td>Entropy plots, SquashFS/JFFS2 unpacking, and automated credential/key/config triage</td></tr>
+<tr><td>Binary &amp; Emulation</td><td>Ghidra, <code>readelf</code>, <code>checksec</code>, <code>qemu-user-static</code>, EMBA</td><td>Cross-architecture decompilation, ELF mitigation checks, and ARM/MIPS firmware emulation</td></tr>
+<tr><td>Recon &amp; Pentest</td><td><code>nmap</code>, Shodan, Wireshark / <code>tshark</code>, Metasploit</td><td>Authorized port/service scanning, exposure checks, and cleartext traffic inspection</td></tr>
+<tr><td>Wireless &amp; Messaging</td><td><code>bleak</code>, KillerBee, <code>mosquitto</code>, <code>aiocoap</code>, <code>openssl</code></td><td>Auditing BLE GATT, IEEE 802.15.4/Zigbee, MQTT mTLS (port 8883), and CoAP/DTLS</td></tr>
+<tr><td>Edge AI &amp; Blockchain</td><td>TensorFlow Lite, OpenCV, <code>scikit-learn</code>, Ganache, Truffle, Solidity, <code>web3.py</code> / <code>web3.js</code></td><td>On-device RPi object detection, ML anomaly IDS (TON_IoT/UNSW-NB15), and smart-contract telemetry auditing</td></tr>
+<tr><td>Compliance / SBOM</td><td><code>syft</code>, <code>grype</code>, <code>trivy</code></td><td>Generating CycloneDX/SPDX SBOMs and matching embedded CVEs</td></tr>
+</tbody></table></div></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

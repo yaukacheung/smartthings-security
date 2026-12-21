@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Appendix A: IoT and Raspberry Pi Security Lab Environment Setup — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html" class="active">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="appendix-a-iot-and-raspberry-pi-security-lab-environment-setup">Appendix A: IoT and Raspberry Pi Security Lab Environment Setup</h1>
+<h2 id="a-1-host-isolation-and-virtualization">A.1 Host Isolation and Virtualization</h2>
+<p>All firmware extraction, dynamic emulation, and packet analysis exercises should run inside a dedicated Linux virtual machine (Ubuntu 24.04 LTS or Kali Linux recommended) with at least 4 vCPUs, 8 GB RAM, and 60 GB disk space. Configure the VM network adapter as <strong>Host-Only</strong> or <strong>Internal Network</strong> whenever emulating untrusted firmware, running penetration tests, or inspecting malicious packet captures.</p>
+<h2 id="a-2-core-software-packages">A.2 Core Software Packages</h2>
+<p>Install baseline firmware analysis, emulation, protocol auditing, and API security tools:</p>
+<pre><code class="lang-bash">sudo apt update
+sudo apt install -y build-essential git python3 python3-venv \
+  binwalk squashfs-tools qemu-user-static qemu-system-arm qemu-system-mips \
+  gdb-multiarch wireshark tshark nmap mosquitto mosquitto-clients openssl \
+  nginx fail2ban ufw</code></pre>
+<p>For Raspberry Pi REST API and NoSQL security labs, install <strong>Node.js (v20/v22 LTS)</strong>, <strong>MongoDB Community Edition</strong>, and <strong>Postman</strong> (or <code>curl</code>), then install project packages (<code>@hapi/hapi</code>, <code>@hapi/boom</code>, <code>joi</code>, <code>express</code>, <code>helmet</code>, <code>express-validator</code>, <code>express-rate-limit</code>, <code>jsonwebtoken</code>, <code>mongoose</code>, <code>dotenv</code>).</p>
+<p>For Blockchain-based IoT telemetry labs, install <strong>Ganache</strong> (local Ethereum testnet on <code>http://127.0.0.1:7545</code>), <strong>Truffle</strong> (<code>npm install -g truffle</code>) or <strong>Hardhat</strong>, and Python <code>web3</code> (<code>pip install web3</code>) inside your virtual environment, plus <code>web3</code> for React.js (<code>npm install web3</code>).</p>
+<h2 id="a-3-raspberry-pi-rpi-edge-testbed-setup">A.3 Raspberry Pi (RPi) Edge Testbed Setup</h2>
+<p>Recommended hardware kit for hands-on RPi GPIO, TLS, NGINX, and Edge AI exercises:</p>
+<ul>
+<li><strong>Board &amp; Storage:</strong> Raspberry Pi 4B or 5 (4 GB+ RAM), 32 GB microSD card flashed with Raspberry Pi OS via Raspberry Pi Imager, and official USB-C power supply.</li>
+<li><strong>GPIO Prototyping:</strong> Breadboard, jumper wires, 220-ohm resistors, LEDs, and optional USB camera / microphone for Edge AI labs.</li>
+<li><strong>First-Boot Hardening Checklist:</strong></li>
+</ul>
+<ol>
+<li>Create a non-default user and disable password-only SSH login in <code>/etc/ssh/sshd_config</code> in favor of Ed25519 keys.</li>
+<li>Enable SSH via <code>sudo raspi-config</code> -&gt; <em>Interface Options</em> -&gt; <em>SSH</em>, then enable <code>ufw</code> and <code>fail2ban</code>.</li>
+<li>Install Python packages inside a virtual environment (<code>python3 -m venv .venv</code>) for <code>RPi.GPIO</code> / <code>gpiozero</code>, <code>flask</code>, <code>requests</code>, <code>paho-mqtt</code>, <code>opencv-python</code>, and <code>tflite-runtime</code>.</li>
+</ol>
+<h2 id="a-4-optional-hardware-teardown-starter-kit">A.4 Optional Hardware Teardown Starter Kit</h2>
+<ul>
+<li><strong>Digital Multimeter:</strong> Auto-ranging multimeter with fine-tip probes for continuity and DC voltage checks.</li>
+<li><strong>USB-to-UART Adapter:</strong> FT232RL or CP2102N adapter supporting switchable 3.3V and 1.8V logic levels.</li>
+<li><strong>Logic Analyzer:</strong> 8-channel 24 MHz USB logic analyzer paired with PulseView (<code>sigrok</code>).</li>
+<li><strong>SPI Flash Programmer:</strong> CH341A (3.3V-modded) or Bus Pirate / Tigard multi-protocol board with an SOIC-8 test clip.</li>
+<li><strong>BLE / 802.15.4 Sniffer:</strong> nRF52840 USB dongle running Nordic BLE Sniffer or IEEE 802.15.4 capture firmware.</li>
+</ul>
+<h2 id="a-5-safety-and-legal-boundaries">A.5 Safety and Legal Boundaries</h2>
+<ul>
+<li>Never connect hardware probes to mains-powered (120V/240V AC) smart plugs or appliances while plugged into a wall outlet.</li>
+<li>Never run active scans, Hydra credential audits, Metasploit modules, or RF transmissions outside your isolated Host-Only lab network and personally owned devices.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

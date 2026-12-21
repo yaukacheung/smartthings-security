@@ -25,10 +25,11 @@
 1. Run `tshark -r iot-incident.pcap -q -z conv,tcp` and filter `tcp.flags.syn == 1 and tcp.flags.ack == 0` to flag outbound scanning on ports `23`, `2323`, and `5555`.
 2. Extract suspicious staging URLs and C2 domains in defanged notation (for example, `hxxp://198[.]51[.]100[.]42/bins/bot[.]mips` and `c2-node[.]example[.]invalid`).
 
-### Task 3: Volatile Containment, MUD Policy & ML IDS Features
+### Task 3: Real-World Attack Mapping, Volatile Containment, MUD Policy & ML IDS Features
 
-1. Document the volatile-first containment sequence (quarantine VLAN, gateway PCAP, `/proc` inspection before reboot) and author a minimal JSON MUD allowlist.
-2. List five flow features (packet size, inter-arrival time, destination port, flow duration, SYN/ACK ratio) suitable for training a Random Forest or K-Means IoT IDS on TON_IoT / UNSW-NB15.
+1. Map the observed PCAP scanning and staging behavior to at least two historical IoT attacks (such as Mirai, VPNFilter, Mozi, or Raptor Train) and specify the concrete engineering prevention control for each.
+2. Document the volatile-first containment sequence (quarantine VLAN, gateway PCAP, `/proc` inspection before reboot) and author a minimal JSON MUD allowlist.
+3. List five flow features (packet size, inter-arrival time, destination port, flow duration, SYN/ACK ratio) suitable for training a Random Forest or K-Means IoT IDS on TON_IoT / UNSW-NB15.
 
 ## Verification Checklist
 

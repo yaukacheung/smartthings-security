@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 1: IoT Architectures and Threat Landscape — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html" class="active">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-1-iot-architectures-and-threat-landscape">Chapter 1: IoT Architectures and Threat Landscape</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Decompose a connected smart device into its four architectural tiers: perception, network, edge/hub, and cloud/application.</li>
+<li>Map real-world smart home, healthcare (IoMT), wearable, and industrial IoT (IIoT) failures to specific trust boundaries and OWASP IoT Top 10 weaknesses.</li>
+<li>Construct a structured threat model using STRIDE, quantitative DREAD risk scoring, and hierarchical Attack Trees.</li>
+<li>Differentiate security trade-offs between microcontroller-class (MCU) RTOS devices, microprocessor-class (MPU) embedded Linux devices, and Raspberry Pi single-board computer (SBC) testbeds.</li>
+</ul>
+<h2 id="1-1-the-four-tier-smart-things-reference-architecture">1.1 The Four-Tier Smart Things Reference Architecture</h2>
+<p>Modern connected devices rarely operate in isolation. A smart lock, connected thermostat, wearable ECG monitor, or industrial vibration sensor is a distributed system whose security posture depends on the weakest link across four tightly coupled layers.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-01-01-iot-reference-architecture.svg" alt="Figure 1.1: Four-Tier IoT Reference Architecture and Trust Boundaries"/></figure>
+<p class="fig-caption"><em>Figure 1.1: Four-Tier IoT Reference Architecture and Trust Boundaries.</em></p>
+<h3 id="1-1-1-perception-and-hardware-layer">1.1.1 Perception and Hardware Layer</h3>
+<p>The perception layer houses sensors (temperature, motion, humidity, GPS, biometric), actuators (smart locks, relays, valves), microcontrollers (ARM Cortex-M, ESP32, RISC-V), flash memory, and physical debug interfaces. Tight bill-of-materials (BOM) budgets and battery limits frequently lead manufacturers to omit memory management units (MMUs) or leave UART and SWD pads populated on production circuit boards.</p>
+<h3 id="1-1-2-network-and-transport-layer">1.1.2 Network and Transport Layer</h3>
+<p>Devices exchange telemetry and control commands over short-range personal area networks (Bluetooth Low Energy, Zigbee, Z-Wave, Thread), local area networks (Wi-Fi, Ethernet), or wide-area links (NB-IoT, LTE-M, 5G, LoRaWAN). Each radio stack introduces distinct pairing, key-distribution, and jamming risks.</p>
+<h3 id="1-1-3-edge-gateway-and-hub-layer">1.1.3 Edge Gateway and Hub Layer</h3>
+<p>Many constrained devices cannot terminate full TLS 1.3 connections or maintain persistent cloud sockets directly. Local hubs, Thread border routers, Raspberry Pi edge gateways, and companion smartphones bridge low-power radios to IPv4/IPv6 backhaul networks, acting as high-value lateral movement pivots when compromised.</p>
+<h3 id="1-1-4-cloud-backend-and-application-layer">1.1.4 Cloud Backend and Application Layer</h3>
+<p>Vendor cloud APIs handle device provisioning, telemetry ingestion, user authentication, data analytics, and over-the-air (OTA) firmware distribution. Broken object-level authorization (BOLA) or weak device certificate validation in the cloud can allow a single attacker to compromise an entire fleet simultaneously.</p>
+<h2 id="1-2-hardware-classes-mcu-mpu-and-raspberry-pi-security-models">1.2 Hardware Classes: MCU, MPU, and Raspberry Pi Security Models</h2>
+<p>Understanding the compute class of a target device immediately narrows both the available attack surface and feasible defensive controls.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Attribute</th>
+<th>Microcontroller (MCU)</th>
+<th>Microprocessor (MPU)</th>
+<th>Raspberry Pi (SBC Testbed)</th>
+</tr></thead><tbody>
+<tr><td><strong>Typical Silicon</strong></td><td>ARM Cortex-M4/M33, ESP32, RISC-V</td><td>ARM Cortex-A53, MIPS32</td><td>Broadcom ARM Cortex-A72/A76</td></tr>
+<tr><td><strong>Memory &amp; Storage</strong></td><td>32–512 KB SRAM; internal NOR flash</td><td>32–512 MB RAM; external SPI/NAND</td><td>2–8 GB RAM; removable microSD / NVMe</td></tr>
+<tr><td><strong>Operating System</strong></td><td>Bare-metal, FreeRTOS, Zephyr</td><td>Embedded Linux (OpenWrt, Buildroot, Yocto)</td><td>Raspberry Pi OS (Debian-based Linux)</td></tr>
+<tr><td><strong>Isolation Model</strong></td><td>Hardware MPU / ARM TrustZone-M</td><td>Full MMU virtual address spaces</td><td>Full MMU, Linux namespaces, <code>ufw</code>, <code>fail2ban</code></td></tr>
+<tr><td><strong>Primary Attack Surface</strong></td><td>Exposed SWD/UART, flat memory bugs, BLE/Zigbee</td><td>BusyBox shells, outdated OpenSSL, CGI/web daemons</td><td>Default SSH, unhardened Flask/Node APIs, physical SD theft</td></tr>
+</tbody></table></div>
+<h3 id="1-2-1-microcontroller-class-mcu-devices">1.2.1 Microcontroller-Class (MCU) Devices</h3>
+<p>MCUs execute firmware directly from internal flash (<code>XIP</code>). Because flat address spaces lack full virtual memory isolation, a single stack buffer overflow in a BLE or CoAP parser can overwrite peripheral control registers directly unless hardware Memory Protection Units (MPUs) or TrustZone-M partitions are enforced.</p>
+<h3 id="1-2-2-microprocessor-class-mpu-devices-and-raspberry-pi-testbeds">1.2.2 Microprocessor-Class (MPU) Devices and Raspberry Pi Testbeds</h3>
+<p>IP cameras, smart speakers, home routers, and <strong>Raspberry Pi (RPi)</strong> single-board computers inherit full POSIX attack surfaces—BusyBox shells, web management daemons, SSH servers, and third-party libraries. Throughout this book, the Raspberry Pi serves as our reproducible hardware edge testbed for GPIO actuation, TLS socket services, Node.js/MongoDB telemetry APIs, NGINX reverse proxies, and edge AI inference.</p>
+<h2 id="1-3-threat-modeling-connected-devices">1.3 Threat Modeling Connected Devices</h2>
+<p>Effective IoT security engineering begins before PCB layout or firmware compilation by enumerating assets, entry points, and adversary capabilities.</p>
+<h3 id="1-3-1-defining-adversary-profiles">1.3.1 Defining Adversary Profiles</h3>
+<p>IoT threat models distinguish between three primary adversary classes:</p>
+<ul>
+<li><strong>Remote Internet Adversary:</strong> Scans public IP space (via Shodan or masscan), brute-forces exposed Telnet/SSH ports, or exploits multi-tenant cloud APIs without physical proximity.</li>
+<li><strong>Local-Network / Radio-Proximity Adversary:</strong> Operates within 10–100 meters or on a shared residential/guest Wi-Fi VLAN, sniffing BLE/Zigbee pairing, spoofing mDNS/UPnP, or launching DNS rebinding against local hubs.</li>
+<li><strong>Physical Adversary:</strong> Purchases an identical consumer device, opens the enclosure, attaches a UART/JTAG/SPI programmer, or clones a Raspberry Pi microSD card to extract firmware and shared fleet secrets.</li>
+</ul>
+<h3 id="1-3-2-applying-stride-quantitative-dread-scoring-and-attack-trees">1.3.2 Applying STRIDE, Quantitative DREAD Scoring, and Attack Trees</h3>
+<p>Once trust boundaries are drawn, categorize threats with <strong>STRIDE</strong> and rank remediation priority using <strong>DREAD</strong> (scoring <strong>D</strong>amage, <strong>R</strong>eproducibility, <strong>E</strong>xploitability, <strong>A</strong>ffected Users, and <strong>D</strong>iscoverability on a 1–10 scale):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Threat Scenario (Smart Door Lock)</th>
+<th>STRIDE</th>
+<th>D</th>
+<th>R</th>
+<th>E</th>
+<th>A</th>
+<th>D</th>
+<th>Avg</th>
+<th>Primary Mitigation</th>
+</tr></thead><tbody>
+<tr><td>Cloud API BOLA unlocks any household&#x27;s door</td><td>Elevation of Privilege</td><td>10</td><td>9</td><td>8</td><td>10</td><td>7</td><td><strong>8.8</strong></td><td>Server-side household ownership check on every <code>device_id</code></td></tr>
+<tr><td>Shared AES key extracted from external SPI flash</td><td>Information Disclosure</td><td>9</td><td>8</td><td>6</td><td>10</td><td>5</td><td><strong>7.6</strong></td><td>Per-device unique keys inside a Secure Element</td></tr>
+<tr><td>BLE Legacy Pairing sniffed and replayed at door</td><td>Spoofing / Tampering</td><td>9</td><td>8</td><td>7</td><td>4</td><td>6</td><td><strong>6.8</strong></td><td>Enforce LE Secure Connections (ECDH) + rolling nonces</td></tr>
+<tr><td>Battery exhaustion via repeated BLE connect floods</td><td>Denial of Service</td><td>5</td><td>9</td><td>8</td><td>3</td><td>7</td><td><strong>6.4</strong></td><td>Connection backoff timers and allowlisted bonded peers</td></tr>
+</tbody></table></div>
+<p>Hierarchical <strong>Attack Trees</strong> complement tabular scoring by showing chained <code>AND</code>/<code>OR</code> adversary paths:</p>
+<pre><code class="lang-text">Goal: Unlock Smart Door Without Physical Key (OR)
+├── [Path A: Remote Cloud Pivot] (AND)
+│   ├── Obtain valid low-privilege mobile API token
+│   └── Exploit missing household ownership check (BOLA) on POST /devices/{id}/unlock
+├── [Path B: Radio Proximity Replay] (AND)
+│   ├── Capture BLE Legacy Pairing frames on channels 37-39
+│   └── Brute-force 6-digit TK offline -&gt; derive LTK -&gt; issue GATT Write
+└── [Path C: Local Bridge Compromise] (AND)
+    ├── Lure resident browser to malicious page on LAN
+    └── Trigger DNS rebinding to unauthenticated bridge HTTP endpoint</code></pre>
+<h3 id="1-3-3-mapping-to-owasp-iot-top-10">1.3.3 Mapping to OWASP IoT Top 10</h3>
+<p>Field failures cluster around weak or hardcoded passwords, insecure network services, insecure ecosystem interfaces, lack of secure update mechanisms, use of outdated components, insufficient privacy protection, insecure data transfer/storage, lack of device management, insecure default settings, and lack of physical hardening.</p>
+<h2 id="1-4-historical-iot-security-incidents-and-lessons">1.4 Historical IoT Security Incidents and Lessons</h2>
+<h3 id="1-4-1-default-credentials-and-large-scale-botnets">1.4.1 Default Credentials and Large-Scale Botnets</h3>
+<p>The 2016 <strong>Mirai</strong> campaign compromised over 600,000 consumer DVRs, routers, and IP cameras via 60+ static factory Telnet credential pairs, launching massive DDoS floods against DNS provider Dyn and proving that insecure consumer defaults create internet-wide systemic risk.</p>
+<h3 id="1-4-2-consumer-privacy-and-physical-safety-breaches">1.4.2 Consumer Privacy and Physical Safety Breaches</h3>
+<ul>
+<li><strong>Connected Baby Monitors (2017):</strong> Weak default passwords and unencrypted video streams exposed live infant feeds and household routines to unauthorized viewers.</li>
+<li><strong>Smart Thermostats (2019) and BLE Smart Locks (2020):</strong> Insufficient authentication and flawed BLE pairing allowed nearby or remote attackers to manipulate HVAC systems or unlock doors without physical keys.</li>
+<li><strong>Smart Doorbell Credential Stuffing (2020):</strong> Reused user credentials without mandatory Multi-Factor Authentication (MFA) led to unauthorized access to domestic security camera footage.</li>
+</ul>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>Explain why an adversary who purchases a single consumer smart device for physical teardown poses a fleet-wide risk if the vendor uses shared symmetric keys.</li>
+<li>Compare the memory isolation mechanisms available on an ARM Cortex-M4 MCU running FreeRTOS versus an ARM Cortex-A MPU or Raspberry Pi running Linux.</li>
+<li>Combine STRIDE and DREAD to evaluate two threats against a BLE-enabled smart door lock paired with a Wi-Fi bridge and companion app.</li>
+<li>Construct a two-branch Attack Tree whose root goal is unauthorized remote viewing of a Wi-Fi baby monitor, and identify the defensive control that breaks each branch.</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Glossary — Smart Things Security</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-root="">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="preface.html">Preface</a></li>
+<li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="glossary.html" class="active">Glossary</a></li>
+<li><a href="references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="glossary">Glossary</h1>
+<p><strong>ASCON:</strong> A family of lightweight authenticated encryption with associated data (AEAD) and hashing algorithms standardized by NIST (SP 800-232) for resource-constrained devices.</p>
+<p><strong>ATT (Attribute Protocol):</strong> The Bluetooth Low Energy protocol layer that exposes device data as typed attributes addressed by 16-bit handles.</p>
+<p><strong>BLE (Bluetooth Low Energy):</strong> A low-power 2.4 GHz wireless personal area network technology widely used by wearables, smart locks, and provisioning workflows.</p>
+<p><strong>Bluetooth 6.0 Channel Sounding:</strong> A secure physical-layer ranging capability combining encrypted Round Trip Time (RTT) timestamps with Phase-Based Ranging (PBR) (~0.5 m accuracy) to defeat BLE relay attacks against smart locks and digital car keys.</p>
+<p><strong>CoAP (Constrained Application Protocol):</strong> A lightweight RESTful application protocol over UDP (RFC 7252) designed for constrained sensors and actuators, typically secured with DTLS or OSCORE.</p>
+<p><strong>DREAD:</strong> A risk-scoring model evaluating threats across Damage Potential, Reproducibility, Exploitability, Affected Users, and Discoverability.</p>
+<p><strong>DTLS (Datagram Transport Layer Security):</strong> A cryptographic transport protocol providing confidentiality, integrity, and authentication for UDP-based datagrams.</p>
+<p><strong>Fault Injection (Glitching) &amp; SPA/DPA:</strong> Physical hardware attacks that inject nanosecond voltage, clock, or EM pulses to bypass Secure Boot/debug locks, or measure power-rail variations (Simple/Differential Power Analysis) to extract cryptographic keys.</p>
+<p><strong>Firmwalker:</strong> An open-source Bash static auditing tool that scans unpacked embedded Linux filesystems (<code>squashfs-root/</code>) for password hashes, SSL/SSH keys, config files, web servers, and hardcoded secrets.</p>
+<p><strong>Firmware Image:</strong> The compiled binary bundle containing a device&#x27;s bootloader, kernel, root filesystem, and application logic stored in non-volatile flash memory.</p>
+<p><strong>Ganache:</strong> A personal local Ethereum blockchain (<code>http://127.0.0.1:7545</code>) providing pre-funded test accounts and instant block mining for developing and auditing IoT smart contracts before testnet deployment.</p>
+<p><strong>GATT (Generic Attribute Profile):</strong> The hierarchical service-and-characteristic data model built on top of ATT in Bluetooth Low Energy devices.</p>
+<p><strong>GPIO (General-Purpose Input/Output):</strong> Programmable hardware pins on a microcontroller or Raspberry Pi (addressed via BCM or BOARD numbering) used to interface with sensors, LEDs, and physical actuators.</p>
+<p><strong>Hardware Root of Trust (RoT):</strong> An immutable hardware anchor—such as an OTP fuse bank, secure element, or TPM—that initiates cryptographic verification during secure boot.</p>
+<p><strong>IoMT (Internet of Medical Things):</strong> Connected healthcare devices—such as continuous glucose monitors, wearable ECG patches, and insulin pumps—subject to patient-safety and HIPAA ePHI controls.</p>
+<p><strong>Joi / <code>express-validator</code>:</strong> Schema validation libraries used in Hapi.js and Express.js IoT APIs to block NoSQL injection, Mass Assignment, and malformed telemetry payloads.</p>
+<p><strong>JTAG (Joint Test Action Group):</strong> A standardized hardware test and debug interface (IEEE 1149.1) that allows boundary scanning, register inspection, and flash memory readout when left unlocked.</p>
+<p><strong>JWT (JSON Web Token):</strong> A compact, signed token (<code>header.payload.signature</code>) used for stateless authentication and scope authorization between IoT devices, gateways, and APIs.</p>
+<p><strong>LoRaWAN:</strong> A low-power wide-area network (LPWAN) protocol operating over sub-GHz Chirp Spread Spectrum modulation, using separate Network Session (<code>NwkSKey</code>) and Application Session (<code>AppSKey</code>) keys.</p>
+<p><strong>Matter:</strong> An open-source, IPv6-based smart home interoperability standard maintained by the Connectivity Standards Alliance (CSA) that runs over Thread, Wi-Fi, and Ethernet with mandatory Device Attestation Certificates.</p>
+<p><strong>Merkle Root:</strong> A single cryptographic hash summarizing all transactions in a block (or an off-chain batch of IoT sensor records), enabling compact tamper-evident verification without storing raw telemetry on-chain.</p>
+<p><strong>MQTT (Message Queuing Telemetry Transport):</strong> A lightweight publish-subscribe messaging protocol over TCP commonly used for IoT device-to-cloud telemetry (port 8883 with TLS/mTLS).</p>
+<p><strong>NGINX Reverse Proxy:</strong> A high-performance web server deployed in front of Raspberry Pi or cloud IoT APIs to enforce HTTPS/TLS termination, security headers, HTTP method restrictions, IP allowlists, and <code>/heartbeat</code> monitoring.</p>
+<p><strong>OTA (Over-the-Air) Update:</strong> Remote delivery and installation of firmware or configuration updates to deployed IoT devices; secure OTA requires cryptographic signature verification and anti-rollback counters.</p>
+<p><strong>SBOM (Software Bill of Materials):</strong> A structured inventory (such as CycloneDX or SPDX) enumerating all software components, libraries, and versions embedded in a firmware image.</p>
+<p><strong>Secure Boot:</strong> A boot sequence in which each stage cryptographically verifies the digital signature of the next stage against a hardware-anchored public key before execution.</p>
+<p><strong>Solidity Smart Contract:</strong> A self-executing program compiled to Ethereum Virtual Machine (EVM) bytecode that enforces deterministic state transitions, access-control modifiers, and tamper-evident event logs.</p>
+<p><strong>SPI (Serial Peripheral Interface):</strong> A synchronous four-wire serial bus commonly connecting microcontrollers to external NOR flash chips.</p>
+<p><strong>SWD (Serial Wire Debug):</strong> A two-pin ARM debug alternative to JTAG providing full memory and register access when debug locks are disabled.</p>
+<p><strong>TensorFlow Lite (TFLite):</strong> A lightweight machine learning runtime enabling quantized neural network inference (such as MobileNet object detection) directly on edge devices like Raspberry Pi.</p>
+<p><strong>Thread:</strong> A low-power, IPv6-native IEEE 802.15.4 mesh networking protocol designed for smart home devices and used as a primary transport for Matter.</p>
+<p><strong>Truffle / Hardhat:</strong> Ethereum smart-contract development frameworks used to compile Solidity contracts, execute scripted deployments (<code>truffle migrate</code>), and run automated security tests against Ganache or Sepolia.</p>
+<p><strong>UART (Universal Asynchronous Receiver-Transmitter):</strong> A two-wire asynchronous serial interface frequently exposed on IoT circuit boards for boot logs and root diagnostic shells.</p>
+<p><strong>VEX (Vulnerability Exploitability eXchange):</strong> A machine-readable companion document to an SBOM recording whether a listed library CVE is actually exploitable or <code>not_affected</code> in a specific firmware build.</p>
+<p><strong><code>web3.py</code> / <code>web3.js</code>:</strong> Python and JavaScript Ethereum client libraries enabling Raspberry Pi sensors and React dashboards to invoke smart-contract transactions and view calls over JSON-RPC.</p>
+<p><strong>Zigbee:</strong> An IEEE 802.15.4-based mesh networking specification for low-data-rate smart home automation, using network keys and Trust Center link keys.</p></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="assets/search.js"></script>
+</body>
+</html>

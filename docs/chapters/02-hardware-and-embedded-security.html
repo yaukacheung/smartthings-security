@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html" class="active">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-2-embedded-hardware-interfaces-raspberry-pi-gpio-and-physical-attacks">Chapter 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Identify common embedded hardware components on a printed circuit board (PCB), including SoCs, SPI/NAND flash chips, voltage regulators, and debug headers.</li>
+<li>Locate and interface with UART, JTAG, and SWD ports safely using a multimeter, logic analyzer, and USB-to-serial adapter.</li>
+<li>Configure and harden a Raspberry Pi (RPi) edge testbed, including Raspberry Pi OS, SSH key authentication, <code>fail2ban</code>, TLS sockets, and secure GPIO web actuation.</li>
+<li>Analyze real-world hardware teardown case studies (IP cameras, Belkin WeMo switches, robotic vacuums) alongside physical fault-injection and hardware hardening controls.</li>
+</ul>
+<h2 id="2-1-pcb-reconnaissance-and-component-identification">2.1 PCB Reconnaissance and Component Identification</h2>
+<p>Physical security assessment starts with non-destructive visual inspection and datasheet analysis before applying power or probes.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-02-01-pcb-hardware-interfaces.svg" alt="Figure 2.1: Embedded PCB Hardware Attack Surface and Debug Interfaces"/></figure>
+<p class="fig-caption"><em>Figure 2.1: Embedded PCB Hardware Attack Surface and Debug Interfaces.</em></p>
+<h3 id="2-1-1-identifying-integrated-circuits-and-pinouts">2.1.1 Identifying Integrated Circuits and Pinouts</h3>
+<p>Removing RF shielding cans and reading silkscreen markings reveals the primary System-on-Chip (SoC), external DRAM, and non-volatile storage (such as 8-pin SOIC SPI NOR flash or 48-pin TSOP NAND flash). Public regulatory filings, including <strong>FCC ID</strong> internal photographs, frequently expose PCB layouts, component part numbers, and unpopulated debug headers before a device is even opened.</p>
+<h3 id="2-1-2-power-rails-and-ground-reference-verification">2.1.2 Power Rails and Ground Reference Verification</h3>
+<p>Before connecting any host adapter, verify the logic voltage level (<code>3.3V</code> or <code>1.8V</code>) with a digital multimeter in continuity and DC voltage modes. Connecting a <code>5V</code> USB-UART adapter to a <code>1.8V</code> SoC pin can permanently damage the target silicon. Never attach probes to mains-powered (<code>120V</code>/<code>240V AC</code>) smart plugs while plugged into a wall outlet.</p>
+<h2 id="2-2-serial-debug-interfaces-uart">2.2 Serial Debug Interfaces: UART</h2>
+<h3 id="2-2-1-locating-uart-headers">2.2.1 Locating UART Headers</h3>
+<p>Universal Asynchronous Receiver-Transmitter (UART) interfaces require only Ground (<code>GND</code>), Transmit (<code>TX</code>), and Receive (<code>RX</code>). Use this four-step multimeter identification order:</p>
+<ol>
+<li><strong>Unpowered Continuity:</strong> Probe between a known metal RF shield (ground plane) and each header pad; <code>0</code> ohms identifies <code>GND</code>.</li>
+<li><strong>Powered Steady Rail:</strong> Apply DC power safely; a steady <code>3.3V</code> or <code>1.8V</code> pin is <code>Vcc</code> (do not connect the adapter&#x27;s <code>Vcc</code> pin if the board is already powered).</li>
+<li><strong>Boot-Time Toggling:</strong> Observe voltage during power-on reset; a pin fluctuating rapidly between <code>0V</code> and <code>Vcc</code> as boot logs print is <code>TX</code>.</li>
+<li><strong>Idle-High Input:</strong> The remaining pin holding steady near <code>Vcc</code> without transmitting is <code>RX</code>.</li>
+</ol>
+<h3 id="2-2-2-baud-rate-detection-and-console-interaction">2.2.2 Baud Rate Detection and Console Interaction</h3>
+<p>Common embedded baud rates include <code>115200</code>, <code>57600</code>, <code>38400</code>, and <code>9600</code> bps (<code>8N1</code> framing). A logic analyzer measuring the shortest single-bit pulse width <code>t</code> computes the exact baud rate as <code>1 / t</code> (for example, <code>t = 8.68 us</code> yields <code>1 / 0.00000868 = 115,207</code>, matching <code>115200</code> bps):</p>
+<pre><code class="lang-bash"># Connect to a 3.3V USB-to-UART adapter on Linux
+picocom -b 115200 --databits 8 --parity n --stopbits 1 /dev/ttyUSB0</code></pre>
+<h2 id="2-3-on-chip-debugging-and-memory-buses-jtag-swd-spi-and-i2c">2.3 On-Chip Debugging and Memory Buses: JTAG, SWD, SPI, and I2C</h2>
+<h3 id="2-3-1-jtag-and-arm-serial-wire-debug-swd">2.3.1 JTAG and ARM Serial Wire Debug (SWD)</h3>
+<p>IEEE 1149.1 JTAG exposes <code>TDI</code>, <code>TDO</code>, <code>TCK</code>, <code>TMS</code>, and optional <code>TRST</code> pins. ARM Cortex-M microcontrollers commonly replace 5-pin JTAG with two-pin SWD (<code>SWDIO</code> and <code>SWCLK</code>). When left enabled in production, OpenOCD and <code>gdb-multiarch</code> can halt the CPU, inspect RAM, bypass authentication checks in real time, and dump internal flash. Vendors must blow one-time programmable (OTP) readout protection fuses (such as STM32 RDP Level 2) to permanently disable debug extraction.</p>
+<h3 id="2-3-2-external-spi-nor-flash-and-i2c-eeproms">2.3.2 External SPI NOR Flash and I2C EEPROMs</h3>
+<p>When serial consoles are disabled, external 8-pin SPI flash chips (such as Winbond W25Q128) can be read using an SOIC-8 test clip or hot-air desoldering paired with <code>flashrom</code>, holding the main SoC in reset to prevent bus contention:</p>
+<pre><code class="lang-bash"># Read an external SPI NOR flash twice and confirm identical SHA-256 hashes
+flashrom -p ch341a_spi -r dump1.bin
+flashrom -p ch341a_spi -r dump2.bin
+sha256sum dump1.bin dump2.bin</code></pre>
+<p>Configuration secrets and pairing keys stored in I2C EEPROMs (<code>SDA</code>/<code>SCL</code>) can similarly be captured passively during boot with a logic analyzer and PulseView (<code>sigrok</code>).</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Hardware Interface</th>
+<th>Signals / Pins</th>
+<th>Primary Role</th>
+<th>Typical Attack Vector</th>
+<th>Production Hardening Control</th>
+</tr></thead><tbody>
+<tr><td><strong>UART</strong></td><td><code>TX</code>, <code>RX</code>, <code>GND</code> (optional <code>Vcc</code>)</td><td>Asynchronous serial boot logs &amp; console</td><td>Unauthenticated root BusyBox shell; U-Boot <code>init=/bin/sh</code></td><td>Disable interactive U-Boot &amp; console login; strip test pads</td></tr>
+<tr><td><strong>JTAG (IEEE 1149.1)</strong></td><td><code>TDI</code>, <code>TDO</code>, <code>TCK</code>, <code>TMS</code>, <code>TRST</code></td><td>Boundary scan &amp; on-chip CPU debugging</td><td>Halt CPU, dump RAM/flash, bypass runtime auth checks</td><td>Blow OTP readout protection fuses (e.g., STM32 RDP Level 2)</td></tr>
+<tr><td><strong>ARM SWD</strong></td><td><code>SWDIO</code>, <code>SWCLK</code>, <code>GND</code></td><td>2-pin ARM Cortex-M debug interface</td><td>Full flash readout and register patching via OpenOCD/GDB</td><td>Permanently lock SWD debug port in OTP eFuses</td></tr>
+<tr><td><strong>SPI (NOR Flash)</strong></td><td><code>MOSI</code>, <code>MISO</code>, <code>SCK</code>, <code>CS</code></td><td>High-speed external firmware storage</td><td>SOIC-8 clip readout with <code>flashrom</code> while SoC held in reset</td><td>Encrypt external flash secrets with device-unique hardware keys</td></tr>
+<tr><td><strong>I2C (EEPROM)</strong></td><td><code>SDA</code>, <code>SCL</code>, <code>GND</code></td><td>Low-speed config &amp; sensor bus</td><td>Passive logic-analyzer sniffing of plaintext pairing/Wi-Fi keys</td><td>Avoid plaintext secrets on I2C; store keys inside Secure Element</td></tr>
+</tbody></table></div>
+<h2 id="2-4-raspberry-pi-hardware-setup-gpio-control-and-edge-hardening">2.4 Raspberry Pi Hardware Setup, GPIO Control, and Edge Hardening</h2>
+<p>Single-board computers such as the <strong>Raspberry Pi (Model 3B+, 4B, or 5)</strong> bridge the gap between embedded hardware prototyping and full Linux security engineering.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-02-02-rpi-gpio-hardening.svg" alt="Figure 2.2: Raspberry Pi Hardware, GPIO, and Secure Edge Setup"/></figure>
+<p class="fig-caption"><em>Figure 2.2: Raspberry Pi Hardware, GPIO, and Secure Edge Setup.</em></p>
+<h3 id="2-4-1-baseline-raspberry-pi-os-hardening">2.4.1 Baseline Raspberry Pi OS Hardening</h3>
+<p>Provisioning a Raspberry Pi securely requires five immediate steps after flashing Raspberry Pi OS via Raspberry Pi Imager:</p>
+<pre><code class="lang-bash"># 1. Patch packages and install baseline host defenses
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y ufw fail2ban openssl
+
+# 2. Enforce deny-by-default inbound firewall rules (allow SSH + HTTPS only)
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+
+# 3. Activate fail2ban to ban repeated SSH brute-force attempts
+sudo systemctl enable --now fail2ban
+sudo fail2ban-client status sshd</code></pre>
+<p>Disable password-based SSH logins in <code>/etc/ssh/sshd_config</code> (<code>PasswordAuthentication no</code>, <code>PermitRootLogin no</code>) in favor of Ed25519 keys, wrap Python sensor sockets in <code>ssl.SSLContext</code> (TLS 1.2/1.3), and avoid storing plaintext cloud private keys on unencrypted removable microSD partitions.</p>
+<h3 id="2-4-2-securing-raspberry-pi-gpio-and-web-actuation">2.4.2 Securing Raspberry Pi GPIO and Web Actuation</h3>
+<p>The Raspberry Pi 40-pin header exposes General-Purpose Input/Output (GPIO) pins (<code>GPIO.BCM</code> or <code>GPIO.BOARD</code> numbering), UART, SPI, and I2C buses for driving LEDs, relays, and sensors. Consider an insecure instructional Flask prototype:</p>
+<pre><code class="lang-python"># INSECURE PROTOTYPE — DO NOT DEPLOY ON SHARED NETWORKS
+@app.route(&#x27;/led/&lt;state&gt;&#x27;)  # Unauthenticated GET mutates physical state (CSRF risk)
+def control_led(state):
+    GPIO.output(18, GPIO.HIGH if state == &#x27;on&#x27; else GPIO.LOW)
+    return f&quot;LED turned {state}&quot;
+
+app.run(host=&#x27;0.0.0.0&#x27;, port=5000, debug=True)  # Werkzeug debugger RCE on all interfaces</code></pre>
+<p>That prototype introduces three critical flaws: <strong>Werkzeug interactive debugger RCE</strong> (<code>debug=True</code> on <code>0.0.0.0</code>), <strong>unauthenticated physical actuation / CSRF</strong> via <code>GET</code> routes, and <strong>plaintext HTTP</strong> command transit. The hardened pattern binds strictly to <code>127.0.0.1</code> behind a TLS-terminating NGINX proxy, disables debug mode, requires constant-time Bearer token verification on <code>POST</code>, and runs under a non-root <code>gpio</code> group user:</p>
+<pre><code class="lang-python"># HARDENED RPI GPIO CONTROLLER (behind NGINX TLS reverse proxy)
+import hmac, os
+from flask import Flask, jsonify, request
+
+API_TOKEN = os.environ[&quot;RPI_GPIO_TOKEN&quot;]
+
+@app.route(&quot;/api/led&quot;, methods=[&quot;POST&quot;])
+def control_led():
+    token = request.headers.get(&quot;Authorization&quot;, &quot;&quot;).removeprefix(&quot;Bearer &quot;).strip()
+    if not hmac.compare_digest(token, API_TOKEN):
+        return jsonify({&quot;error&quot;: &quot;Unauthorized&quot;}), 401
+    state = (request.get_json(silent=True) or {}).get(&quot;state&quot;, &quot;&quot;).lower()
+    if state not in (&quot;on&quot;, &quot;off&quot;):
+        return jsonify({&quot;error&quot;: &quot;Invalid state&quot;}), 400
+    GPIO.output(18, GPIO.HIGH if state == &quot;on&quot; else GPIO.LOW)
+    return jsonify({&quot;pin&quot;: 18, &quot;state&quot;: state}), 200
+
+if __name__ == &quot;__main__&quot;:
+    app.run(host=&quot;127.0.0.1&quot;, port=5000, debug=False)</code></pre>
+<h2 id="2-5-real-world-hardware-teardowns-and-physical-countermeasures">2.5 Real-World Hardware Teardowns and Physical Countermeasures</h2>
+<h3 id="2-5-1-case-studies-ip-cameras-belkin-wemo-and-robotic-vacuums">2.5.1 Case Studies: IP Cameras, Belkin WeMo, and Robotic Vacuums</h3>
+<ul>
+<li><strong>Consumer IP Cameras:</strong> Unpopulated 4-pin UART headers frequently grant an unauthenticated root BusyBox shell on boot, allowing extraction of <code>/etc/shadow</code> and cloud credentials.</li>
+<li><strong>Belkin WeMo Wireless Switch:</strong> Teardown inspection exposes PCB serial pads whose oscilloscope-verified UART boot logs reveal U-Boot memory maps and kernel boot arguments (<code>init=/bin/sh</code> injection when U-Boot interruption is left enabled).</li>
+<li><strong>Connected Robotic Vacuum:</strong> Researchers connected to an internal UART port, gained root privileges, and reverse-engineered the main control binary (<code>rpmain.axf</code>) to uncover insecure local command handling and sensor privacy risks.</li>
+</ul>
+<h3 id="2-5-2-fault-injection-side-channel-analysis-and-production-hardening">2.5.2 Fault Injection, Side-Channel Analysis, and Production Hardening</h3>
+<p>Even when JTAG/SWD fuses are blown, determined hardware attackers target silicon execution directly using <strong>physical fault injection</strong> and <strong>side-channel analysis</strong>:</p>
+<ul>
+<li><strong>Voltage, Clock, and EM Fault Injection (Glitching):</strong> Injecting a nanosecond-precision voltage drop (crowbar glitch), clock pulse distortion, or localized electromagnetic (EM) pulse during a critical conditional branch can flip an instruction or skip a Secure Boot signature check or readout-protection lock.</li>
+<li><strong>Simple and Differential Power Analysis (SPA/DPA):</strong> Measuring subtle current-draw variations across a shunt resistor on the MCU power rail reveals secret cryptographic keys over repeated encryptions when unprotected software routines exhibit key-dependent power profiles.</li>
+</ul>
+<p>Production hardware mitigates physical extraction by blowing JTAG/SWD OTP fuses, enabling on-chip brownout and glitch detectors, adding randomized execution delays and double-checked branch guards around security checks, encrypting external flash secrets with device-unique hardware keys, suppressing UART root shells and U-Boot delays, and removing PCB silkscreen pin labels.</p>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>How can you distinguish a UART TX pin from a Vcc power pin and a GND pin using only a digital multimeter?</li>
+<li>Why does holding the main SoC in reset help when reading an external SPI NOR flash chip in-circuit?</li>
+<li>Identify three security vulnerabilities in running a Raspberry Pi Flask GPIO controller with <code>host=&#x27;0.0.0.0&#x27;</code>, <code>debug=True</code>, and unauthenticated <code>GET /led/on</code> routes, and explain how to remediate each.</li>
+<li>Explain how voltage fault injection (glitching) and Differential Power Analysis (DPA) threaten embedded microcontrollers even after JTAG/SWD ports are disabled, and name two hardware countermeasures.</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

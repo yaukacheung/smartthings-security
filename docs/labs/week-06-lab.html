@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Week 6 Lab: IEEE 802.15.4 Frame and Key Inspection — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html" class="active">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="week-6-lab-ieee-802-15-4-frame-and-key-inspection">Week 6 Lab: IEEE 802.15.4 Frame and Key Inspection</h1>
+<p><strong>Aligned Reading:</strong> <a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Chapter 5</a> <strong>Companion Slides:</strong> <a href="week-06-lab.pptx">Week 6 Lab Deck (PPTX)</a></p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Inspect IEEE 802.15.4 MAC headers, PAN IDs, and Zigbee NWK/APS security headers in Wireshark.</li>
+<li>Demonstrate why default Zigbee Home Automation link keys expose network keys during commissioning.</li>
+<li>Compare Zigbee 3.0 Install Codes, Z-Wave S2 DSKs, and Thread DTLS commissioning workflows.</li>
+</ul>
+<h2 id="environment-prerequisites">Environment &amp; Prerequisites</h2>
+<ul>
+<li>Lab VM with Wireshark / <code>tshark</code>.</li>
+<li>Sample IEEE 802.15.4 / Zigbee commissioning PCAP capture.</li>
+</ul>
+<h2 id="lab-tasks">Lab Tasks</h2>
+<h3 id="task-1-802-15-4-frame-header-analysis">Task 1: 802.15.4 Frame Header Analysis</h3>
+<ol>
+<li>Open the sample 802.15.4 PCAP in Wireshark and filter with <code>wpan</code> and <code>zbee_nwk</code>.</li>
+<li>Record the PAN ID, coordinator short address (<code>0x0000</code>), and joining device IEEE 64-bit extended address.</li>
+</ol>
+<h3 id="task-2-trust-center-link-key-audit">Task 2: Trust Center Link Key Audit</h3>
+<ol>
+<li>Locate the <code>Transport Key</code> APS frame sent during device association.</li>
+<li>Verify whether the default <code>ZigBeeAlliance09</code> key decrypts the network key transport and document the impact of key exposure.</li>
+</ol>
+<h3 id="task-3-mesh-hardening-comparison">Task 3: Mesh Hardening Comparison</h3>
+<ol>
+<li>Contrast Zigbee 3.0 Install Codes, Z-Wave S2 security classes, and Thread PSKd commissioning.</li>
+<li>Recommend a migration path for legacy smart home sensors.</li>
+</ol>
+<h2 id="verification-checklist">Verification Checklist</h2>
+<ul>
+<li>PAN ID, device addresses, and key-transport frames are accurately identified.</li>
+<li>Remediation steps replace default link keys with out-of-band device-specific credentials.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

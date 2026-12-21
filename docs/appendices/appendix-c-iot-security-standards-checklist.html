@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Appendix C: IoT Security Standards and Hardening Checklist — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html" class="active">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="appendix-c-iot-security-standards-and-hardening-checklist">Appendix C: IoT Security Standards and Hardening Checklist</h1>
+<p>Use this engineering checklist when reviewing an embedded product prior to production release.</p>
+<h2 id="c-1-hardware-and-firmware-hardening">C.1 Hardware and Firmware Hardening</h2>
+<ul>
+<li>&amp;#9744; Production PCB blows OTP readout-protection fuses disabling JTAG/SWD debug access.</li>
+<li>&amp;#9744; UART boot console drops no root shell and disables interactive U-Boot interruption.</li>
+<li>&amp;#9744; External SPI/NAND flash stores no plaintext Wi-Fi credentials, API secrets, or shared private keys.</li>
+<li>&amp;#9744; Secure Boot verifies every boot stage against an immutable hardware-anchored root public key.</li>
+<li>&amp;#9744; ELF binaries are compiled with NX, PIE, full RELRO, and stack canaries where supported.</li>
+</ul>
+<h2 id="c-2-wireless-network-and-application-protocols">C.2 Wireless, Network, and Application Protocols</h2>
+<ul>
+<li>&amp;#9744; No universal default passwords exist on any local web console, SSH, Telnet, or BLE service.</li>
+<li>&amp;#9744; BLE devices enforce LE Secure Connections (ECDH) and require authenticated encryption on write characteristics.</li>
+<li>&amp;#9744; Wi-Fi onboarding avoids plaintext SoftAP and SmartConfig in favor of Wi-Fi DPP or authenticated BLE.</li>
+<li>&amp;#9744; MQTT brokers disable anonymous access, mandate TLS 1.3 with mutual authentication, and enforce per-device topic ACLs.</li>
+<li>&amp;#9744; Matter devices provision unique Device Attestation Certificates (DACs) and enforce CASE operational fabrics.</li>
+</ul>
+<h2 id="c-3-cloud-ota-and-lifecycle-governance">C.3 Cloud, OTA, and Lifecycle Governance</h2>
+<ul>
+<li>&amp;#9744; Every device holds a unique, revocable X.509 certificate stored in a Secure Element, TPM, or TrustZone enclave.</li>
+<li>&amp;#9744; Cloud APIs enforce server-side object-level authorization on every device endpoint.</li>
+<li>&amp;#9744; OTA updates verify detached Ed25519/ECDSA manifest signatures, SHA-256 payload hashes, and hardware anti-rollback counters.</li>
+<li>&amp;#9744; Dual A/B flash slots ensure atomic rollback on failed firmware updates.</li>
+<li>&amp;#9744; Automated CycloneDX/SPDX SBOMs, <code>/.well-known/security.txt</code>, and documented End-of-Life timelines are published.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

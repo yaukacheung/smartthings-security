@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Week 10 Lab: Hardening an RPi Hapi/Express API and NGINX Proxy — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html" class="active">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="week-10-lab-hardening-an-rpi-hapi-express-api-and-nginx-proxy">Week 10 Lab: Hardening an RPi Hapi/Express API and NGINX Proxy</h1>
+<p><strong>Aligned Reading:</strong> <a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Chapter 8</a> <strong>Companion Slides:</strong> <a href="week-10-lab.pptx">Week 10 Lab Deck (PPTX)</a></p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Audit an insecure Raspberry Pi sensor API (Hapi.js/Express + MongoDB/Mongoose) for NoSQL injection, Mass Assignment, Reflected/Stored XSS, open CORS, and stack-trace leakage.</li>
+<li>Remediate the API using <strong>Joi</strong> / <code>express-validator</code>, <strong>Helmet.js</strong>, <strong>JWT</strong> authentication middleware, strict CORS allowlists, generic error handling, and per-IP rate limiting.</li>
+<li>Deploy an <strong>NGINX</strong> TLS reverse proxy with security headers, <code>limit_except GET POST</code>, and automated RPi <code>/heartbeat</code> availability monitoring.</li>
+</ul>
+<h2 id="environment-prerequisites">Environment &amp; Prerequisites</h2>
+<ul>
+<li>Raspberry Pi or Linux VM with Node.js (v20+), MongoDB, NGINX, Python 3 (<code>requests</code>), and <code>curl</code> or Postman.</li>
+</ul>
+<h2 id="lab-tasks">Lab Tasks</h2>
+<h3 id="task-1-baseline-insecure-rpi-api-audit">Task 1: Baseline Insecure RPi API Audit</h3>
+<ol>
+<li>Inspect an unvalidated Hapi.js/Express server (<code>new SensorData(request.payload)</code>, <code>origin: [&#x27;*&#x27;]</code>, raw Boom/Express error stacks, no rate limit).</li>
+<li>Test how an unvalidated <code>POST /api/sensors</code> accepts arbitrary extra fields (Mass Assignment) and how unfiltered query objects permit NoSQL operator injection (<code>{&quot;$ne&quot;: &quot;&quot;}</code>).</li>
+</ol>
+<h3 id="task-2-harden-the-rpi-api-server">Task 2: Harden the RPi API Server</h3>
+<ol>
+<li>Add <strong>Joi</strong> (Hapi.js) or <code>express-validator</code> (Express.js) schemas restricting <code>deviceId</code>, <code>temperature</code>, and <code>humidity</code> types and ranges.</li>
+<li>Enforce JWT bearer authentication (<code>dotenv</code> secret), strict HTTPS CORS origins, Helmet.js headers, per-IP rate limiting (100 req/min), and generic HTTP <code>500</code> responses.</li>
+</ol>
+<h3 id="task-3-nginx-tls-reverse-proxy-rpi-heartbeat">Task 3: NGINX TLS Reverse Proxy &amp; RPi <code>/heartbeat</code></h3>
+<ol>
+<li>Configure NGINX to redirect port <code>80</code> -&gt; <code>443</code> (<code>301</code>), set <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options: nosniff</code>, and <code>X-Frame-Options: SAMEORIGIN</code>, apply <code>limit_except GET POST { deny all; }</code>, and proxy to <code>http://localhost:3001</code>.</li>
+<li>Add <code>location /heartbeat { return 200 &#x27;OK\n&#x27;; }</code>, run a Python <code>requests</code> heartbeat probe from your Raspberry Pi, and verify the logged <code>200</code> entry in <code>/var/log/nginx/access.log</code>.</li>
+</ol>
+<h2 id="verification-checklist">Verification Checklist</h2>
+<ul>
+<li>Malformed payloads, NoSQL operators, and unauthenticated requests return HTTP <code>400</code>/<code>401</code>/<code>403</code>.</li>
+<li>NGINX enforces HTTPS, security headers, method restrictions, and logs RPi <code>/heartbeat</code> probes cleanly.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

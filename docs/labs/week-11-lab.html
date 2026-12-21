@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Week 11 Lab: Verifying Signed OTA Manifests and Ganache Blockchain Telemetry — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html" class="active">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="week-11-lab-verifying-signed-ota-manifests-and-ganache-blockchain-telemetry">Week 11 Lab: Verifying Signed OTA Manifests and Ganache Blockchain Telemetry</h1>
+<p><strong>Aligned Reading:</strong> <a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Chapter 9</a> <strong>Companion Slides:</strong> <a href="week-11-lab.pptx">Week 11 Lab Deck (PPTX)</a> <strong>Starter Code:</strong> <code>student/code/week11-signed-ota/</code> and <code>student/code/week11-blockchain-ganache/</code></p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Generate an Ed25519 signing key pair and verify a structured OTA firmware manifest with SHA-256 integrity and monotonic anti-rollback protection.</li>
+<li>Deploy a hardened Solidity smart contract (<code>TemperatureStorage.sol</code>) onto a local <strong>Ganache</strong> Ethereum testnet using Truffle or Remix IDE.</li>
+<li>Publish temperature telemetry from a Raspberry Pi Python <code>web3.py</code> client, verify <code>onlyAuthorizedSensor</code> access-control enforcement, and read verified state in a React.js dashboard.</li>
+<li>Compare IaaS vs. PaaS cloud controls and evaluate off-chain encrypted storage with Merkle-root anchoring against raw on-chain logging.</li>
+</ul>
+<h2 id="environment-prerequisites">Environment &amp; Prerequisites</h2>
+<ul>
+<li>Lab VM or Raspberry Pi with Python 3.9+, <code>openssl</code> CLI, <strong>Ganache</strong> (<code>http://127.0.0.1:7545</code>), Node.js (v20+), <strong>Truffle</strong> (<code>npm install -g truffle</code>), and Python <code>web3</code> (<code>pip install web3</code>).</li>
+</ul>
+<h2 id="lab-tasks">Lab Tasks</h2>
+<h3 id="task-1-create-and-verify-a-signed-ota-manifest">Task 1: Create and Verify a Signed OTA Manifest</h3>
+<ol>
+<li>Using <code>student/code/week11-signed-ota/verify_ota_manifest.py</code>, create an Ed25519 key pair, compute the SHA-256 digest of <code>firmware-v2.bin</code>, and sign <code>manifest-v2.json</code> (<code>model</code>, <code>security_version: 2</code>, <code>sha256</code>, <code>expires_utc</code>).</li>
+<li>Confirm valid updates pass while a 1-byte tampered payload fails SHA-256 verification before flashing.</li>
+</ol>
+<h3 id="task-2-anti-rollback-downgrade-enforcement">Task 2: Anti-Rollback Downgrade Enforcement</h3>
+<ol>
+<li>Advance the simulated hardware monotonic counter to version <code>2</code>.</li>
+<li>Replay a legitimately signed <code>manifest-v1.json</code> (<code>security_version: 1</code>) and verify the installer blocks the downgrade.</li>
+</ol>
+<h3 id="task-3-deploy-and-harden-a-ganache-blockchain-iot-pipeline">Task 3: Deploy and Harden a Ganache Blockchain IoT Pipeline</h3>
+<ol>
+<li>Start <strong>Ganache</strong> (<code>Quickstart Ethereum</code>) and confirm the RPC server listens on <code>http://127.0.0.1:7545</code>.</li>
+<li>Inspect <code>student/code/week11-blockchain-ganache/contracts/TemperatureStorage.sol</code> and <code>migrations/2_deploy_contracts.js</code>, then run <code>truffle compile &amp;&amp; truffle migrate --network development</code> (or deploy via Remix IDE) and record the deployed contract address.</li>
+<li>Run <code>rpi_blockchain_sensor.py --contract &lt;ADDRESS&gt; --account-index 0 --count 3</code> to publish temperature readings from the authorized Raspberry Pi account and confirm each transaction receipt in Ganache.</li>
+<li>Run <code>rpi_blockchain_sensor.py --contract &lt;ADDRESS&gt; --account-index 1 --count 1</code> and verify that the smart contract reverts the unauthorized write (<code>Caller is not an authorized IoT sensor</code>).</li>
+<li>Load <code>student/code/week11-blockchain-ganache/App.js</code> in a React app (<code>npx create-react-app iot-dashboard &amp;&amp; npm install web3</code>)—verifying valid lowercase JS <code>true</code>/<code>false</code> ABI booleans—and confirm <code>http://localhost:3000/</code> displays the latest verified temperature and reading count.</li>
+<li>Document two production scenarios where off-chain encrypted databases + periodic SHA-256 Merkle-root anchoring outperform raw on-chain sensor logging (and note why <strong>Sepolia</strong> replaces deprecated Goerli for public testnet staging).</li>
+</ol>
+<h2 id="verification-checklist">Verification Checklist</h2>
+<ul>
+<li>Valid v2 OTA passes; tampered images and validly signed v1 downgrades are blocked.</li>
+<li><code>TemperatureStorage.sol</code> accepts authorized <code>accounts[0]</code> writes, rejects unauthorized <code>accounts[1]</code> writes, and renders live state in the React dashboard.</li>
+<li>Off-chain Merkle-root anchoring and cloud Thing policy trade-offs are documented clearly.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html" class="active">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-12-privacy-engineering-healthcare-iomt-compliance-and-future-iot-governance">Chapter 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Identify domestic, behavioral, and traffic-analysis privacy threats in smart devices and apply the Seven Foundational Principles of Privacy by Design (PbD).</li>
+<li>Evaluate Healthcare IoMT security and <strong>HIPAA</strong> ePHI safeguards for wearables, continuous glucose monitors, and implantable medical devices.</li>
+<li>Map product engineering controls across global standards and 2026 regulatory milestones: <strong>ETSI EN 303 645</strong>, <strong>NISTIR 8259A</strong>, <strong>ISO/IEC 30141</strong>, <strong>GDPR</strong>, <strong>CCPA</strong>, <strong>UK PSTI Act</strong>, <strong>CISA CPG 2.0</strong>, <strong>EU Cyber Resilience Act (CRA)</strong>, <strong>UL 2900</strong>, and the <strong>FCC U.S. Cyber Trust Mark</strong>.</li>
+<li>Author machine-readable CycloneDX SBOMs paired with HBOM/VEX disclosures and <code>security.txt</code> policies, and assess governance challenges in <strong>5G network slicing</strong> and <strong>autonomous IoT (V2X / Smart Cities)</strong>.</li>
+</ul>
+<h2 id="12-1-smart-device-privacy-threats-and-privacy-by-design">12.1 Smart Device Privacy Threats and Privacy by Design</h2>
+<p>Connected devices operate inside bedrooms, clinics, and vehicles, capturing biometric, acoustic, location, and behavioral patterns that far exceed traditional web tracking.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-12-01-secure-iot-lifecycle.svg" alt="Figure 12.1: Secure IoT Product Lifecycle, SBOM, and Regulatory Compliance"/></figure>
+<p class="fig-caption"><em>Figure 12.1: Secure IoT Product Lifecycle, SBOM, and Regulatory Compliance.</em></p>
+<h3 id="12-1-1-metadata-leakage-and-behavioral-profiling">12.1.1 Metadata Leakage and Behavioral Profiling</h3>
+<p>Even when telemetry payloads are encrypted with TLS 1.3, packet timing, burst sizes, and DNS destination lookups allow a passive observer on the ISP or Wi-Fi link to infer occupancy, sleep schedules, and smart lock actuations. Sharing raw telemetry with third-party advertising or analytics brokers compounds profiling and surveillance risks.</p>
+<h3 id="12-1-2-implementing-privacy-by-design-pbd">12.1.2 Implementing Privacy by Design (PbD)</h3>
+<p>Applying the Seven Foundational Principles of Privacy by Design—<em>proactive not reactive, privacy as the default, embedded into design, full functionality, end-to-end lifecycle security, visibility and transparency, and respect for user privacy</em>—translates into concrete hardware and software controls: local edge processing on hubs/Raspberry Pi nodes, strict data minimization, physical microphone/camera hardware kill switches, and granular opt-in consent dashboards.</p>
+<h2 id="12-2-healthcare-iomt-security-and-hipaa-safeguards">12.2 Healthcare IoMT Security and HIPAA Safeguards</h2>
+<h3 id="12-2-1-medical-iot-threat-landscape">12.2.1 Medical IoT Threat Landscape</h3>
+<p>Connected healthcare systems (IoMT)—spanning fitness trackers, Continuous Glucose Monitors (CGMs), smart insulin pumps, wearable ECG patches, and connected pacemakers—carry simultaneous <strong>patient-safety</strong> and <strong>sensitive-data</strong> risks. Default credentials, unencrypted BLE/Wi-Fi transmissions, outdated embedded OS kernels, and hospital ransomware attacks can directly disrupt clinical care.</p>
+<h3 id="12-2-2-hipaa-security-rule-and-iso-iec-27001">12.2.2 HIPAA Security Rule and ISO/IEC 27001</h3>
+<p>Under the U.S. <strong>Health Insurance Portability and Accountability Act (HIPAA)</strong> Security Rule, covered entities and device ecosystems handling electronic Protected Health Information (ePHI) must enforce administrative, physical, and technical safeguards: end-to-end encryption in transit and at rest, role-based access control, unique clinician/device authentication, audit logging, and timely patch management aligned with <strong>ISO/IEC 27001</strong> and <strong>UL 2900</strong>.</p>
+<h2 id="12-3-global-iot-security-standards-regulations-and-certifications">12.3 Global IoT Security Standards, Regulations, and Certifications</h2>
+<h3 id="12-3-1-technical-architecture-baseline-standards">12.3.1 Technical Architecture &amp; Baseline Standards</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Standard / Framework</th>
+<th>Primary Scope</th>
+<th>Key IoT Requirement</th>
+</tr></thead><tbody>
+<tr><td><strong>ISO/IEC 30141</strong></td><td>Global IoT Reference Architecture</td><td>Trustworthy design, authentication, data integrity, and interoperability</td></tr>
+<tr><td><strong>ETSI EN 303 645</strong></td><td>Consumer IoT Baseline (EU/Global)</td><td>Top 3: no universal default passwords, vulnerability disclosure policy, secure updates</td></tr>
+<tr><td><strong>NISTIR 8259A &amp; CISA CPG 2.0</strong></td><td>U.S. Device &amp; Unified IT/IoT/OT Controls</td><td>Core device capabilities, asset inventory, segmentation, and incident readiness</td></tr>
+<tr><td><strong>UK PSTI Act</strong></td><td>United Kingdom Consumer IoT Law</td><td>Legally bans default passwords; mandates disclosure contact &amp; support period</td></tr>
+<tr><td><strong>FCC U.S. Cyber Trust Mark</strong></td><td>U.S. Voluntary Consumer IoT Label</td><td>QR &quot;cyber nutrition label&quot; (CTA-2120) disclosing support end date, sensors, &amp; HBOM/SBOM</td></tr>
+<tr><td><strong>OWASP IoT &amp; UL 2900</strong></td><td>Industry Testing &amp; Verification</td><td>OWASP IoT Top 10 / ISVS checklists and independent UL 2900 firmware testing</td></tr>
+</tbody></table></div>
+<h3 id="12-3-2-privacy-and-cybersecurity-regulations-2026-status">12.3.2 Privacy and Cybersecurity Regulations (2026 Status)</h3>
+<ul>
+<li><strong>GDPR (EU):</strong> Mandates data minimization, purpose limitation, informed consent, right to access/erasure/portability, and penalties up to €20M or 4% of global annual turnover.</li>
+<li><strong>CCPA (California):</strong> Grants consumers the right to know, right to delete, and right to opt out of personal data sales.</li>
+<li><strong>EU Cyber Resilience Act (CRA, Reg. 2024/2847):</strong> Active-exploit and severe-incident <strong>24-hour reporting obligations entered into force on September 11, 2026</strong>, ahead of full product conformity enforcement in December 2027—requiring automated SBOM generation, vulnerability handling, and defined support windows (<a href="https://www.vectra.ai/topics/iot-security">Vectra Compliance Guide</a>).</li>
+<li><strong>FCC U.S. Cyber Trust Mark (2026 Rulemaking):</strong> Following its 2024 adoption and administrator restructuring, the FCC published its November 23, 2026 Federal Register rulemaking proposing 3-year certification renewals, end-to-end testing across the device, mobile app, and cloud backend, and QR-linked CTA-2120 consumer disclosures covering support end dates, audio/video/location capture, and Hardware/Software Bills of Materials (HBOM/SBOM) (<a href="https://lanpdt.com/us-cyber-trust-mark-2026-iot-prototype/">LA NPDT 2026 Guide</a>).</li>
+</ul>
+<h2 id="12-4-secure-lifecycle-5g-slicing-and-autonomous-iot-governance">12.4 Secure Lifecycle, 5G Slicing, and Autonomous IoT Governance</h2>
+<h3 id="12-4-1-automated-cyclonedx-sboms-hbom-vex-security-txt-and-end-of-life-eol">12.4.1 Automated CycloneDX SBOMs, HBOM/VEX, <code>security.txt</code>, and End-of-Life (EoL)</h3>
+<p>Generate automated <strong>CycloneDX</strong> or <strong>SPDX</strong> SBOMs—paired with <strong>Hardware Bills of Materials (HBOMs)</strong> tracking silicon provenance and <strong>VEX</strong> statements filtering non-exploitable CVEs—in every Yocto, Buildroot, Zephyr, or Raspberry Pi firmware build:</p>
+<pre><code class="lang-json">{
+  &quot;bomFormat&quot;: &quot;CycloneDX&quot;,
+  &quot;specVersion&quot;: &quot;1.5&quot;,
+  &quot;components&quot;: [
+    { &quot;type&quot;: &quot;library&quot;, &quot;name&quot;: &quot;openssl&quot;, &quot;version&quot;: &quot;3.0.15&quot;, &quot;purl&quot;: &quot;pkg:generic/openssl@3.0.15&quot; },
+    { &quot;type&quot;: &quot;application&quot;, &quot;name&quot;: &quot;mosquitto&quot;, &quot;version&quot;: &quot;2.0.18&quot;, &quot;purl&quot;: &quot;pkg:deb/debian/mosquitto@2.0.18&quot; }
+  ]
+}</code></pre>
+<p>Publish a machine-readable <code>/.well-known/security.txt</code> disclosure contact (RFC 9116), declare minimum security update windows prior to sale, and guarantee graceful local-only fallback when cloud services retire:</p>
+<pre><code class="lang-text">Contact: mailto:security@iot-vendor.example
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Policy: https://iot-vendor.example/coordinated-disclosure</code></pre>
+<h3 id="12-4-2-5g-network-slicing-and-autonomous-iot-v2x-smart-cities">12.4.2 5G Network Slicing and Autonomous IoT (V2X &amp; Smart Cities)</h3>
+<p><strong>5G</strong> brings ultra-low latency, stronger encryption, and <strong>network slicing</strong> (isolating safety-critical autonomous vehicle V2X or hospital traffic from consumer IoT slices), while expanding the physical and supply-chain attack surface. Securing autonomous vehicles, drones, and smart city infrastructure requires combining Zero Trust verification, edge computing isolation, tamper-evident logging, and strict surveillance governance.</p>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>How can a passive network observer infer home occupancy from a smart home whose devices all use TLS 1.3, and how do Privacy by Design controls reduce exposure?</li>
+<li>Summarize the key technical safeguards required by the HIPAA Security Rule for a connected Continuous Glucose Monitor (CGM) or insulin pump.</li>
+<li>Compare the 2026 enforcement milestones and core obligations of the EU Cyber Resilience Act (CRA), UK PSTI Act, and FCC U.S. Cyber Trust Mark.</li>
+<li>How do SBOMs, HBOMs, VEX statements, and <code>security.txt</code> work together to sustain security across a smart device&#x27;s entire lifecycle through End-of-Life?</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

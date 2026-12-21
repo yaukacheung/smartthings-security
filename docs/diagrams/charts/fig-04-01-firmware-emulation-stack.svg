@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+  <title>Figure 4.1: Cross-Architecture Firmware Emulation Stack</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="920" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="68" rx="12" fill="url(#hdr)"/>
+  <rect x="0" y="54" width="920" height="14" fill="url(#hdr)"/>
+  <text x="28" y="32" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">Figure 4.1: Cross-Architecture Firmware Emulation Stack</text>
+  <text x="28" y="53" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#cbd5e1">Running ARM and MIPS embedded binaries safely on x86_64 hosts via QEMU</text>
+  <rect x="28" y="102" width="192" height="240" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="28" y="102" width="192" height="28" rx="8" fill="#0f766e"/>
+  <rect x="28" y="120" width="192" height="10" fill="#0f766e"/>
+  <text x="40" y="121" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">Extracted RootFS</text>
+  <text x="40" y="150" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">ARM / MIPS Binaries</text>
+  <text x="40" y="170" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Shared uClibc / musl</text>
+  <text x="40" y="190" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Web CGI &amp; Daemons</text>
+  <text x="40" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Config &amp; Init Files</text>
+  <text x="40" y="230" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Isolated Directory</text>
+  <text x="40" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Read-Only Snapshot</text>
+  <line x1="222" y1="222" x2="248" y2="222" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="252" y="102" width="192" height="240" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="252" y="102" width="192" height="28" rx="8" fill="#1d4ed8"/>
+  <rect x="252" y="120" width="192" height="10" fill="#1d4ed8"/>
+  <text x="264" y="121" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">QEMU User-Mode</text>
+  <text x="264" y="150" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">qemu-arm-static</text>
+  <text x="264" y="170" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">binfmt_misc Chroot</text>
+  <text x="264" y="190" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Single Binary Exec</text>
+  <text x="264" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">LD_PRELOAD NVRAM</text>
+  <text x="264" y="230" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Host Kernel Syscalls</text>
+  <text x="264" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Fast Service Triage</text>
+  <line x1="446" y1="222" x2="472" y2="222" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="476" y="102" width="192" height="240" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="476" y="102" width="192" height="28" rx="8" fill="#7c3aed"/>
+  <rect x="476" y="120" width="192" height="10" fill="#7c3aed"/>
+  <text x="488" y="121" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">QEMU System-Mode</text>
+  <text x="488" y="150" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">qemu-system-arm/mips</text>
+  <text x="488" y="170" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Prebuilt Linux Kernel</text>
+  <text x="488" y="190" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Virtual TAP Bridge</text>
+  <text x="488" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Full Init &amp; IPC</text>
+  <text x="488" y="230" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">FirmAE / EMBA Auto</text>
+  <text x="488" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Multi-Daemon State</text>
+  <line x1="670" y1="222" x2="696" y2="222" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="700" y="102" width="192" height="240" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="700" y="102" width="192" height="28" rx="8" fill="#b45309"/>
+  <rect x="700" y="120" width="192" height="10" fill="#b45309"/>
+  <text x="712" y="121" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">Dynamic Testing</text>
+  <text x="712" y="150" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">GDB Stub (-g 1234)</text>
+  <text x="712" y="170" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">gdb-multiarch Attach</text>
+  <text x="712" y="190" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Break on system()</text>
+  <text x="712" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Web Scanner on TAP</text>
+  <text x="712" y="230" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">AFL++ QEMU Fuzzing</text>
+  <text x="712" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Crash Root-Cause</text>
+  <rect x="28" y="368" width="864" height="44" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="44" y="395" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Emulation Isolation: Always run emulated firmware inside a Host-Only VM network to prevent unintended outbound traffic.</text>
+</svg>

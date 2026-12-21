@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Week 3 Lab: Firmware Unpacking and Firmwalker Audit — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html" class="active">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="week-3-lab-firmware-unpacking-and-firmwalker-audit">Week 3 Lab: Firmware Unpacking and Firmwalker Audit</h1>
+<p><strong>Aligned Reading:</strong> <a href="../chapters/03-firmware-extraction-and-analysis.html">Chapter 3</a> <strong>Companion Slides:</strong> <a href="week-03-lab.pptx">Week 3 Lab Deck (PPTX)</a></p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Evaluate firmware binary entropy to distinguish compressed SquashFS partitions from encrypted blobs.</li>
+<li>Unpack an embedded Linux firmware image (such as TP-Link <code>TL-WR1043N</code> or OpenWrt) cleanly using <code>binwalk</code> and <code>unsquashfs</code>.</li>
+<li>Execute automated static filesystem auditing with <strong>Firmwalker</strong> and inspect ELF exploit mitigations.</li>
+</ul>
+<h2 id="environment-prerequisites">Environment &amp; Prerequisites</h2>
+<ul>
+<li>Ubuntu Linux VM with <code>binwalk</code>, <code>squashfs-tools</code>, <code>firmwalker.sh</code>, <code>file</code>, and <code>binutils</code> (<code>readelf</code>).</li>
+<li>Sample open-source router firmware image.</li>
+</ul>
+<h2 id="lab-tasks">Lab Tasks</h2>
+<h3 id="task-1-entropy-and-signature-triage">Task 1: Entropy and Signature Triage</h3>
+<ol>
+<li>Run <code>binwalk -E firmware.bin</code> and record the entropy profile across bootloader, kernel, and rootfs offsets.</li>
+<li>Extract the root filesystem with <code>binwalk -e firmware.bin</code> to obtain <code>squashfs-root/</code>.</li>
+</ol>
+<h3 id="task-2-automated-static-audit-with-firmwalker">Task 2: Automated Static Audit with Firmwalker</h3>
+<ol>
+<li>Place <code>firmwalker.sh</code> outside <code>squashfs-root/</code> and run <code>./firmwalker.sh squashfs-root/ firmwalker-report.txt</code>.</li>
+<li>Inspect the report for <code>etc/passwd</code>, <code>etc/shadow</code>, Unix-MD5 <code>$1$</code> hashes, SSL <code>.pem</code>/<code>.crt</code>/<code>.key</code> files, SSH keys, <code>.conf</code> files, and web server roots (<code>lighttpd</code>, <code>uhttpd</code>).</li>
+</ol>
+<h3 id="task-3-elf-binary-mitigation-forensics-check">Task 3: ELF Binary Mitigation &amp; Forensics Check</h3>
+<ol>
+<li>Run <code>file</code> and <code>readelf -lW</code> on <code>/bin/busybox</code> and web daemon binaries to record architecture, endianness, NX, and PIE settings.</li>
+<li>Document how comparing the clean read-only SquashFS tree against a live writable overlay (<code>/overlay</code> or <code>/jffs</code>) detects unauthorized botnet droppers.</li>
+</ol>
+<h2 id="verification-checklist">Verification Checklist</h2>
+<ul>
+<li>Root filesystem is extracted cleanly and Firmwalker output is analyzed without self-scanning.</li>
+<li>Credential, SSL/SSH key, and ELF mitigation findings are documented.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

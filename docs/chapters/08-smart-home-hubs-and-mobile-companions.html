@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html" class="active">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-8-smart-home-hubs-companion-apps-and-raspberry-pi-api-gateways">Chapter 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Audit local network discovery protocols (mDNS, SSDP/UPnP) and LAN control APIs exposed by smart home hubs and smart plugs.</li>
+<li>Build and harden a <strong>Raspberry Pi (RPi)</strong> telemetry API gateway using Node.js (Express.js or Hapi.js 21.x) and MongoDB/Mongoose, eliminating NoSQL injection, Mass Assignment, XSS, open CORS, and stack-trace leaks.</li>
+<li>Deploy <strong>NGINX</strong> as a TLS-terminating reverse proxy with security headers, HTTP method restrictions, IP allowlists, and automated RPi <code>/heartbeat</code> availability monitoring.</li>
+<li>Inspect companion mobile applications (APK/IPA) for hardcoded secrets and design secure local-first hub authorization.</li>
+</ul>
+<h2 id="8-1-smart-home-hub-trust-model-and-local-apis">8.1 Smart Home Hub Trust Model and Local APIs</h2>
+<p>Smart home hubs (such as SmartThings Hubs, Home Assistant gateways, and Raspberry Pi edge controllers) bridge local low-power radios to user interfaces and vendor clouds. Compromising a hub grants control over every paired lock, sensor, and automation rule in the residence.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-08-01-smart-hub-mobile-architecture.svg" alt="Figure 8.1: Smart Home Hub, Mobile Companion, and Local API Trust Model"/></figure>
+<p class="fig-caption"><em>Figure 8.1: Smart Home Hub, Mobile Companion, and Local API Trust Model.</em></p>
+<h3 id="8-1-1-local-discovery-surfaces-and-dns-rebinding">8.1.1 Local Discovery Surfaces and DNS Rebinding</h3>
+<p>Devices advertise capabilities on the LAN via Multicast DNS (UDP <code>5353</code>) and UPnP/SSDP (UDP <code>1900</code>). Unauthenticated UPnP Internet Gateway Device (IGD) endpoints can be abused to open inbound router ports silently. When a local hub exposes an HTTP REST API on <code>192.168.1.50</code> that trusts LAN source IPs without authentication or strict <code>Host</code> header validation, a malicious external webpage can execute <strong>DNS rebinding</strong>:</p>
+<pre><code class="lang-text">1. Victim browser loads hxxps://rebind[.]example[.]invalid (TTL = 1s -&gt; attacker IP)
+2. Attacker DNS flips rebind[.]example[.]invalid -&gt; 192.168.1.50 (local hub IP)
+3. Page JS calls fetch(&#x27;/api/door/unlock&#x27;, { method: &#x27;POST&#x27; }) -&gt; Same-Origin Policy passes
+Defense: Enforce Bearer/session auth + strict Host/Origin allowlist + local HTTPS.</code></pre>
+<h3 id="8-1-2-case-study-edimax-smart-plug-spoofing-and-command-injection">8.1.2 Case Study: Edimax Smart Plug Spoofing and Command Injection</h3>
+<p>Security analysis of consumer smart plugs (such as early Edimax models) demonstrated how unencrypted relay protocols and password-only device authentication enabled four chained attacks: device scanning, fake-plug spoofing via keep-alive hijacking, open-port local firmware tampering, and remote command injection in unsanitized password-update handlers.</p>
+<h2 id="8-2-hardening-raspberry-pi-rest-apis-express-js-hapi-js-and-mongodb">8.2 Hardening Raspberry Pi REST APIs (Express.js, Hapi.js, and MongoDB)</h2>
+<p>A widely used edge architecture streams JSON sensor payloads from a Raspberry Pi Python (<code>requests</code>) or Node.js (<code>axios</code>) client (<code>POST /api/sensors</code>) into an <strong>Express.js</strong> or <strong>Hapi.js 21.x</strong> REST API backed by <strong>MongoDB</strong> and <strong>Mongoose</strong>. Comparing an insecure baseline against a hardened implementation highlights five high-impact API flaws common in IoT backends.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-08-02-rpi-api-nginx-security.svg" alt="Figure 8.2: Hardened Raspberry Pi, NGINX Reverse Proxy, and Hapi/Express + MongoDB Stack"/></figure>
+<p class="fig-caption"><em>Figure 8.2: Hardened Raspberry Pi, NGINX Reverse Proxy, and Hapi/Express + MongoDB Stack.</em></p>
+<h3 id="8-2-1-common-iot-api-vulnerabilities">8.2.1 Common IoT API Vulnerabilities</h3>
+<ul>
+<li><strong>NoSQL Injection:</strong> Passing raw JSON objects into <code>SensorData.find(request.payload)</code> allows attackers to inject MongoDB operators (<code>{&quot;deviceId&quot;: {&quot;$ne&quot;: &quot;&quot;}}</code>) to dump all household telemetry.</li>
+<li><strong>Mass Assignment:</strong> Calling <code>new SensorData(request.payload)</code> without field allowlisting lets callers overwrite internal fields (<code>_id</code>, <code>role</code>, <code>ownerId</code>).</li>
+<li><strong>Reflected, Stored, and DOM-Based XSS:</strong> Returning unsanitized parameters (<code>&lt;h1&gt;Hello ${req.query.name}&lt;/h1&gt;</code>) or stored device comments in IoT dashboards lets attackers hijack admin sessions.</li>
+<li><strong>Open CORS and Stack-Trace Leakage:</strong> Setting <code>cors: { origin: [&#x27;*&#x27;] }</code> permits arbitrary origins while Boom/Express stack traces in HTTP 500 responses leak internal paths and library versions.</li>
+<li><strong>Unbounded Queries and Missing Rate Limits:</strong> Exposing <code>GET /api/sensors</code> without pagination or per-IP rate limiting enables trivial CPU/RAM exhaustion on a Raspberry Pi host.</li>
+</ul>
+<h3 id="8-2-2-hardened-hapi-js-joi-implementation">8.2.2 Hardened Hapi.js + Joi Implementation</h3>
+<p>Validating every payload with <strong>Joi</strong> (<code>unknown(false)</code>), explicitly allowlisting fields, enforcing per-IP sliding-window rate limits, and returning generic HTTP 500 errors eliminates all five flaws:</p>
+<pre><code class="lang-javascript">// Hardened Hapi.js 21.x + Joi route (explicit allowlisting prevents Mass Assignment &amp; NoSQLi)
+const sensorSchema = Joi.object({
+  deviceId: Joi.string().alphanum().min(3).max(32).required(),
+  temperature: Joi.number().min(-50).max(150).required(),
+  humidity: Joi.number().min(0).max(100).required(),
+}).unknown(false);
+
+server.route({
+  method: &#x27;POST&#x27;,
+  path: &#x27;/api/sensors&#x27;,
+  options: { validate: { payload: sensorSchema } },
+  handler: async (request, h) =&gt; {
+    const { deviceId, temperature, humidity } = request.payload;
+    const saved = await new SensorData({ deviceId, temperature, humidity }).save();
+    return h.response(saved).code(201);
+  },
+});</code></pre>
+<h2 id="8-3-nginx-reverse-proxy-tls-hardening-and-rpi-heartbeat-monitoring">8.3 NGINX Reverse Proxy, TLS Hardening, and RPi Heartbeat Monitoring</h2>
+<p>Never expose Node.js or Flask directly on port <code>80</code>/<code>443</code>. Placing <strong>NGINX</strong> on the Raspberry Pi or edge gateway in front of <code>127.0.0.1:3001</code> centralizes TLS termination, security headers, HTTP method filtering, and availability monitoring.</p>
+<h3 id="8-3-1-hardened-reverse-proxy-control-matrix">8.3.1 Hardened Reverse-Proxy Control Matrix</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Gateway Control</th>
+<th>Recommended Configuration</th>
+<th>Security Purpose</th>
+</tr></thead><tbody>
+<tr><td><strong>Mandatory HTTPS</strong></td><td>Port <code>80</code> issues <code>301</code> redirect to <code>https://$host$request_uri</code></td><td>Eliminates plaintext credential and sensor transit</td></tr>
+<tr><td><strong>Modern TLS &amp; HSTS</strong></td><td>TLS 1.2/1.3 only + <code>Strict-Transport-Security</code> (<code>max-age=31536000</code>)</td><td>Prevents protocol downgrade and SSL stripping</td></tr>
+<tr><td><strong>Browser Defenses</strong></td><td><code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code></td><td>Blocks MIME sniffing and clickjacking against hub UIs</td></tr>
+<tr><td><strong>Method &amp; IP Guards</strong></td><td><code>limit_except GET POST { deny all; }</code> + LAN/admin IP allowlist</td><td>Blocks <code>TRACE</code>/<code>DELETE</code> abuse and unauthorized subnets</td></tr>
+<tr><td><strong>Local Loopback Binding</strong></td><td>Backend listens only on <code>127.0.0.1:3001</code></td><td>Forces all traffic through NGINX TLS and access logging</td></tr>
+</tbody></table></div>
+<h3 id="8-3-2-automated-rpi-heartbeat-monitoring">8.3.2 Automated RPi Heartbeat Monitoring</h3>
+<p>Expose a lightweight <code>GET /heartbeat</code> route returning <code>200 OK</code> over HTTPS and schedule a Python probe via <code>cron</code> (<code>*/5 * * * * /usr/bin/python3 /opt/rpi_heartbeat.py</code>):</p>
+<pre><code class="lang-python"># Lightweight Raspberry Pi HTTPS heartbeat probe
+import ssl, urllib.request
+
+ctx = ssl.create_default_context(cafile=&quot;ca.crt&quot;)
+with urllib.request.urlopen(&quot;https://api.example.local/heartbeat&quot;, timeout=5, context=ctx) as resp:
+    print(&quot;Heartbeat status:&quot;, resp.status, resp.read().decode().strip())</code></pre>
+<p>Missing <code>200 OK</code> entries in <code>/var/log/nginx/access.log</code> alert operators immediately to silent device dropouts, power tampering, or network isolation.</p>
+<h2 id="8-4-companion-mobile-application-security">8.4 Companion Mobile Application Security</h2>
+<h3 id="8-4-1-static-inspection-and-runtime-interception">8.4.1 Static Inspection and Runtime Interception</h3>
+<p>Companion Android APKs and iOS IPAs frequently embed staging API keys, OAuth client secrets, BLE GATT command tables, and firmware download URLs inside DEX bytecode (<code>jadx</code>) or <code>strings.xml</code>. Properly engineered apps store short-lived OAuth 2.0 / OIDC tokens in Android Keystore or iOS Keychain, enforce TLS 1.3 with platform certificate validation, and scope third-party trigger-action automation rules strictly to least-privilege capabilities.</p>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>Explain how NoSQL injection and Mass Assignment occur in an unvalidated Hapi.js/Express + Mongoose IoT API, and how Joi schema validation prevents both.</li>
+<li>Why should a Raspberry Pi API gateway terminate TLS in an NGINX reverse proxy rather than exposing Express.js or Flask directly on port 80?</li>
+<li>How does a DNS rebinding attack reach an unauthenticated local smart home hub on <code>192.168.1.50</code>, and what server-side checks stop it?</li>
+<li>Explain how an automated Raspberry Pi <code>/heartbeat</code> check paired with NGINX access logs improves operational security visibility.</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

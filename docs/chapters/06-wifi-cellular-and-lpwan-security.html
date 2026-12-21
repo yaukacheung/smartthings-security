@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 6: Wi-Fi, Cellular IoT, and LPWAN Security — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html" class="active">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-6-wi-fi-cellular-iot-and-lpwan-security">Chapter 6: Wi-Fi, Cellular IoT, and LPWAN Security</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Evaluate Wi-Fi provisioning mechanisms (SoftAP, SmartConfig, BLE onboarding, and Wi-Fi DPP) and their credential exposure risks.</li>
+<li>Compare WPA2-Personal (PSK), WPA3-Personal (SAE), Opportunistic Wireless Encryption (OWE), 802.11w PMF, and VLAN segmentation rules.</li>
+<li>Analyze cellular IoT (NB-IoT, LTE-M, 5G RedCap) SIM/eSIM/iSIM authentication and radio downgrade threats.</li>
+<li>Audit LoRaWAN OTAA vs. ABP activation security, session key separation, and LoRa-based V2X vehicular communication trade-offs.</li>
+</ul>
+<h2 id="6-1-wi-fi-provisioning-and-link-security-for-iot">6.1 Wi-Fi Provisioning and Link Security for IoT</h2>
+<p>Headless IoT devices lack keyboards and screens, forcing vendors to implement out-of-band onboarding workflows to transfer local Wi-Fi credentials.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-06-01-wifi-cellular-lpwan-security.svg" alt="Figure 6.1: Wide-Area and Local Wireless IoT Security Architecture"/></figure>
+<p class="fig-caption"><em>Figure 6.1: Wide-Area and Local Wireless IoT Security Architecture.</em></p>
+<h3 id="6-1-1-onboarding-risks-softap-smartconfig-and-wi-fi-dpp">6.1.1 Onboarding Risks: SoftAP, SmartConfig, and Wi-Fi DPP</h3>
+<ul>
+<li><strong>Plaintext SoftAP:</strong> Turns the unconfigured device into a temporary open access point so a smartphone can POST the home Wi-Fi SSID and passphrase over unauthenticated HTTP—trivially captured by any nearby passive sniffer.</li>
+<li><strong>SmartConfig:</strong> Encodes Wi-Fi credentials into UDP packet lengths over broadcast frames, leaking the passphrase passively without associating to the network.</li>
+<li><strong>Wi-Fi Device Provisioning Protocol (DPP / Easy Connect):</strong> Scans a device&#x27;s public key via QR code or NFC to authenticate the configurator and transfer Wi-Fi credentials over an encrypted, authenticated channel.</li>
+</ul>
+<h3 id="6-1-2-wpa2-psk-vs-wpa3-sae-wi-fi-7-and-iot-vlan-segmentation">6.1.2 WPA2-PSK vs. WPA3-SAE, Wi-Fi 7, and IoT VLAN Segmentation</h3>
+<p>WPA2-PSK four-way handshakes remain susceptible to offline dictionary attacks and KRACK nonce-reuse bugs on unpatched embedded supplicants. <strong>WPA3-SAE</strong> (Simultaneous Authentication of Equals, hardened against Dragonblood timing leaks via constant-time hash-to-element) adds forward secrecy and offline cracking resistance, while <strong>IEEE 802.11w</strong> (Protected Management Frames) blocks spoofed deauthentication floods against Wi-Fi cameras. Modern <strong>Wi-Fi 6E / Wi-Fi 7</strong> deployments mandate WPA3 and <strong>Opportunistic Wireless Encryption (OWE)</strong> for open guest/captive networks. Regardless of Wi-Fi generation, isolate smart devices on a dedicated IoT VLAN (<code>VLAN 30</code>) with deny-by-default lateral firewall rules:</p>
+<pre><code class="lang-text"># Representative IoT VLAN (192.168.30.0/24) Gateway Egress Policy
+ALLOW  192.168.30.0/24 -&gt; Gateway DNS/NTP (UDP 53, 123)
+ALLOW  192.168.30.0/24 -&gt; WAN HTTPS / MQTT-TLS (TCP 443, 8883)
+DENY   192.168.30.0/24 -&gt; Corporate/Home LAN (192.168.1.0/24)  [Block lateral movement]
+DENY   192.168.30.0/24 -&gt; WAN Telnet/HTTP-Alt (TCP 23, 2323)   [Block botnet scanning]</code></pre>
+<h2 id="6-2-cellular-iot-nb-iot-lte-m-and-5g-redcap">6.2 Cellular IoT: NB-IoT, LTE-M, and 5G RedCap</h2>
+<h3 id="6-2-1-mutual-authentication-via-usim-esim-sgp-32-and-isim">6.2.1 Mutual Authentication via USIM, eSIM (SGP.32), and iSIM</h3>
+<p>Cellular IoT devices—spanning NB-IoT, LTE-M, and <strong>5G Reduced Capability (RedCap)</strong> modules for cameras and industrial wearables—inherit 3GPP Authentication and Key Agreement (AKA) anchored in tamper-resistant USIM, soldered <strong>eUICC (eSIM)</strong>, or integrated <strong>iSIM</strong> silicon. Remote SIM provisioning under <strong>GSMA SGP.32</strong> allows fleet operators to rotate carrier profiles securely over the air without physical truck rolls or residential Wi-Fi credential exposure.</p>
+<h3 id="6-2-2-signaling-storms-and-downgrade-threats">6.2.2 Signaling Storms and Downgrade Threats</h3>
+<p>Poorly engineered firmware that reconnects aggressively after transient outages can trigger carrier signaling storms; implement exponential backoff with jitter. Attackers deploying rogue base stations (IMSI catchers) may also attempt to force dual-mode modems down to legacy 2G/GSM links where mutual authentication is absent—disable 2G fallback in modem firmware whenever carrier coverage permits.</p>
+<h2 id="6-3-lpwan-lorawan-and-v2x-security">6.3 LPWAN, LoRaWAN, and V2X Security</h2>
+<h3 id="6-3-1-activation-modes-otaa-vs-abp">6.3.1 Activation Modes: OTAA vs. ABP</h3>
+<p>LoRaWAN supports two activation models across sub-GHz ISM bands:</p>
+<ul>
+<li><strong>Activation by Personalization (ABP):</strong> Static session keys (<code>NwkSKey</code> and <code>AppSKey</code>) are hardcoded into flash. If a device reboots and resets its 16-bit/32-bit frame counter (<code>FCnt</code>) without non-volatile storage, replay attacks and AES-CTR keystream reuse become trivial.</li>
+<li><strong>Over-the-Air Activation (OTAA):</strong> Devices perform a cryptographic Join handshake using a device-unique root <code>AppKey</code> and fresh <code>DevNonce</code> to derive ephemeral session keys on every join:</li>
+</ul>
+<pre><code class="lang-text">Device (DevEUI, AppEUI, DevNonce)
+  ---- Join-Request (MIC signed with AppKey) ----&gt; Network / Join Server
+  &lt;--- Join-Accept  (AppNonce, NetID, DevAddr) --- Network / Join Server
+  [Both sides derive fresh NwkSKey (routing/MIC) &amp; AppSKey (payload AES-128)]</code></pre>
+<h3 id="6-3-2-end-to-end-key-separation-and-lorawan-1-1-join-servers">6.3.2 End-to-End Key Separation and LoRaWAN 1.1 Join Servers</h3>
+<p>Separating <code>NwkSKey</code> (held by the Network Server to verify frame integrity and manage radio routing) from <code>AppSKey</code> (held by the Application Server to decrypt sensor payloads) prevents untrusted gateway operators from reading telemetry. LoRaWAN 1.1 further introduces a dedicated <strong>Join Server</strong> with dual root keys (<code>AppKey</code> and <code>NwkKey</code>) so neither the network operator nor the application operator alone holds the full trust chain.</p>
+<h3 id="6-3-3-lora-and-lorawan-in-autonomous-v2x-networks">6.3.3 LoRa and LoRaWAN in Autonomous V2X Networks</h3>
+<p>Beyond stationary agricultural and utility sensors, researchers have demonstrated <strong>LoRa and LoRaWAN architectures for Vehicle-to-Everything (V2X)</strong> communication to overcome short-range wireless dead zones and improve data transmission security (<a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=vya9hWsAAAAJ&amp;citation_for_view=vya9hWsAAAAJ:u5HHmVD_uO8C">Cheung, Qiu, and Liu, SmartCom 2019</a>). By minimizing packet payload overhead and pairing sub-GHz long-range links with authenticated encryption, LoRa-assisted V2X architectures reduce communication latency for roadside infrastructure telemetry while preserving cryptographic integrity across moving vehicles.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Link Technology</th>
+<th>Typical Range</th>
+<th>Authentication Anchor</th>
+<th>Encryption / Integrity</th>
+<th>Primary Security Pitfall</th>
+</tr></thead><tbody>
+<tr><td><strong>Wi-Fi (WPA3-SAE / Wi-Fi 7)</strong></td><td>30–100 m</td><td>SAE Password / DPP QR / OWE</td><td>AES-CCMP/GCMP + 802.11w PMF</td><td>Plaintext SoftAP onboarding; flat unsegmented LAN</td></tr>
+<tr><td><strong>NB-IoT / LTE-M / 5G RedCap</strong></td><td>1–10+ km</td><td>USIM / eSIM (SGP.32) / iSIM (AKA)</td><td>EEA/EIA (AES/SNOW 3G)</td><td>2G/GSM downgrade attacks; reconnect signaling storms</td></tr>
+<tr><td><strong>LoRaWAN (OTAA / V2X)</strong></td><td>2–15 km</td><td>Root <code>AppKey</code>/<code>NwkKey</code> + <code>DevNonce</code></td><td>AES-128 (<code>NwkSKey</code> + <code>AppSKey</code>)</td><td>Static ABP <code>FCnt</code> resets causing keystream reuse</td></tr>
+</tbody></table></div>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>Why is plaintext SoftAP onboarding dangerous on a crowded residential or campus Wi-Fi channel, and how does Wi-Fi DPP improve it?</li>
+<li>What specific attacks do 802.11w (Protected Management Frames) and WPA3-SAE mitigate for Wi-Fi security cameras and sensors?</li>
+<li>Explain why ABP mode in LoRaWAN is more vulnerable to frame-counter resets and keystream reuse than OTAA mode, and how separating <code>NwkSKey</code> and <code>AppSKey</code> protects payload confidentiality.</li>
+<li>How can LoRa/LoRaWAN architectures improve communication reliability and transmission security in autonomous V2X networks?</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

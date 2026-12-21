@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Smart Things Security: Architectures, Protocols, Firmware, and Threat Defense — Smart Things Security</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-root="">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="index.html" class="active">Home</a></li>
+<li><a href="preface.html">Preface</a></li>
+<li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="smart-things-security-architectures-protocols-firmware-and-threat-defense">Smart Things Security: Architectures, Protocols, Firmware, and Threat Defense</h1>
+<p><strong>Author:</strong> Yau Ka Cheung <strong>Copyright:</strong> © 2026 Yau Ka Cheung. All rights reserved.</p>
+<p><em>Smart Things Security</em> is a single-source technical book and companion hands-on lab manual covering embedded hardware interfaces, Raspberry Pi edge hardening, firmware extraction and emulation, short-range and wide-area IoT wireless protocols, smart home hubs, cloud provisioning, Ganache/Solidity blockchain telemetry, lightweight cryptography, real-world IoT attacks, and regulatory compliance.</p>
+<h2 id="repository-editions">Repository Editions</h2>
+<p>This repository maintains one canonical Markdown source tree that builds cleanly into three synchronized editions:</p>
+<ul>
+<li><strong>Online HTML Edition (<code>docs/</code> and <code>student/docs/</code>):</strong> Prebuilt GitHub Pages site with client-side search, 16 vector SVG diagrams, and 14 weekly lab guides paired with downloadable slide decks.</li>
+<li><strong>Standalone Commercial Edition (<code>leanpub/</code>):</strong> Self-contained EPUB 3.0, single-file Print HTML (ready for PDF export), Markua manuscript, and 1600×2400 JPEG book cover with all classroom and semester references stripped at build time.</li>
+<li><strong>Public Course Portal (<code>student/</code>):</strong> Solution-free lecture slide decks, weekly lab guides and lab decks, runnable starter code (<code>student/code/</code>), assignment prompts, exam study guides, online HTML book (<code>student/docs/</code>), and final project brief. Private answer keys, grading rubrics, and LMS CSV exam banks reside strictly in <code>instructor/</code>, which is excluded from Git via <code>.gitignore</code>.</li>
+</ul>
+<h2 id="book-contents">Book Contents</h2>
+<ul>
+<li><a href="preface.html">Preface</a></li>
+<li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="chapters/01-iot-architectures-and-threat-landscape.html">Chapter 1: IoT Architectures, Threat Modeling, and Risk Frameworks</a></li>
+<li><a href="chapters/02-hardware-and-embedded-security.html">Chapter 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="chapters/03-firmware-extraction-and-analysis.html">Chapter 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="chapters/04-firmware-emulation-and-dynamic-testing.html">Chapter 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="chapters/05-short-range-wireless-ble-zigbee-zwave.html">Chapter 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="chapters/06-wifi-cellular-and-lpwan-security.html">Chapter 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="chapters/07-iot-application-protocols-mqtt-coap-matter.html">Chapter 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="chapters/08-smart-home-hubs-and-mobile-companions.html">Chapter 8: Smart Home Hubs, Companion Apps, and Hardened Raspberry Pi APIs</a></li>
+<li><a href="chapters/09-iot-cloud-backends-and-ota-updates.html">Chapter 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="chapters/10-cryptography-and-hardware-roots-of-trust.html">Chapter 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="chapters/11-iot-botnets-telemetry-and-incident-response.html">Chapter 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Chapter 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul>
+<h2 id="hands-on-labs-and-reference-material">Hands-On Labs and Reference Material</h2>
+<ul>
+<li><a href="diagrams/index.html">Diagram and Figure Index</a></li>
+<li><a href="appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: IoT and Raspberry Pi Security Lab Environment Setup</a></li>
+<li><a href="appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Hardware, Raspberry Pi, and Protocol Tooling Reference</a></li>
+<li><a href="appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: IoT Security Standards and Hardening Checklist</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="references.html">References</a></li>
+</ul>
+<h2 id="building-and-auditing">Building and Auditing</h2>
+<p>All build and verification scripts use the Python 3.9+ standard library with zero external package dependencies:</p>
+<pre><code class="lang-bash">python3 scripts/generate_diagrams.py
+swift scripts/render_cover.swift
+python3 scripts/build_slides.py
+python3 scripts/build_docs.py
+python3 scripts/build_leanpub.py
+python3 scripts/audit_repo.py</code></pre></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="assets/search.js"></script>
+</body>
+</html>

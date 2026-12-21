@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html" class="active">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-9-cloud-backends-provisioning-blockchain-telemetry-and-secure-ota-updates">Chapter 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Compare IaaS, PaaS (such as AWS IoT Core and Azure IoT Hub), and SaaS security responsibilities for connected device fleets.</li>
+<li>Design zero-touch device provisioning workflows using per-device X.509 certificates, Just-in-Time Registration (JITR), and clean ownership transfer.</li>
+<li>Identify Broken Object-Level Authorization (BOLA) and multi-tenant isolation flaws in IoT cloud APIs.</li>
+<li>Architect a cryptographically signed Over-the-Air (OTA) firmware update pipeline aligned with IETF SUIT (RFC 9019).</li>
+<li>Build, deploy, and harden an end-to-end blockchain-backed IoT telemetry pipeline using Ganache, Solidity smart contracts, Truffle, a Raspberry Pi <code>web3.py</code> client, and a React.js dashboard—while evaluating off-chain anchoring trade-offs.</li>
+</ul>
+<h2 id="9-1-cloud-service-models-and-device-provisioning">9.1 Cloud Service Models and Device Provisioning</h2>
+<p>Every connected device must establish a unique, revocable cryptographic identity before accessing cloud APIs, while engineering teams must align security controls with their chosen cloud model.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-09-01-cloud-provisioning-ota-pipeline.svg" alt="Figure 9.1: Secure Cloud Provisioning and Signed OTA Update Pipeline"/></figure>
+<p class="fig-caption"><em>Figure 9.1: Secure Cloud Provisioning and Signed OTA Update Pipeline.</em></p>
+<h3 id="9-1-1-iaas-paas-and-saas-responsibilities-for-iot">9.1.1 IaaS, PaaS, and SaaS Responsibilities for IoT</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Cloud Model</th>
+<th>Example Services</th>
+<th>Provider Responsibilities</th>
+<th>IoT Operator Responsibilities</th>
+</tr></thead><tbody>
+<tr><td><strong>IaaS</strong></td><td>AWS EC2, Azure VMs</td><td>Physical datacenter, hypervisor, host network</td><td>OS patching, VPC firewalls, NGINX TLS, Mosquitto/MongoDB hardening</td></tr>
+<tr><td><strong>PaaS</strong></td><td>AWS IoT Core, Azure IoT Hub</td><td>Managed MQTT/HTTPS broker, Thing registry, scaling</td><td>Least-privilege Thing IAM policies, cert rotation, Device Defender alerts</td></tr>
+<tr><td><strong>SaaS</strong></td><td>Managed IoT Dashboards</td><td>Application stack, hosting, underlying database</td><td>Account MFA, RBAC user roles, privacy &amp; retention governance</td></tr>
+</tbody></table></div>
+<h3 id="9-1-2-factory-provisioning-jitr-and-ownership-transfer">9.1.2 Factory Provisioning, JITR, and Ownership Transfer</h3>
+<p>Injecting a unique key pair inside a secure element during manufacturing—and signing the corresponding Device Certificate via an offline Factory CA—eliminates shared fleet secrets. On first boot, the cloud broker verifies the device certificate chain, checks revocation lists, and registers the device under a least-privilege IAM policy. When consumer devices are resold or returned, cryptographic factory resets must revoke previous owner tokens and purge historical telemetry bindings.</p>
+<h2 id="9-2-iot-cloud-api-security">9.2 IoT Cloud API Security</h2>
+<h3 id="9-2-1-broken-object-level-authorization-bola-idor">9.2.1 Broken Object-Level Authorization (BOLA / IDOR)</h3>
+<p>A recurring cloud failure occurs when an API endpoint such as <code>GET /api/v1/devices/{device_id}/stream</code> validates that the caller holds a valid JWT or session token but fails to verify that <code>{device_id}</code> belongs to the caller&#x27;s household or tenant. Sequential serial numbers or predictable MAC-derived device IDs compound this flaw into fleet-wide enumeration.</p>
+<h3 id="9-2-2-telemetry-ingestion-vpc-isolation-and-rate-limiting">9.2.2 Telemetry Ingestion, VPC Isolation, and Rate Limiting</h3>
+<p>Isolate IoT ingestion tiers inside dedicated Virtual Private Clouds (VPCs), validate telemetry schemas strictly, encrypt stored sensor records at rest (AES-256 on S3/databases), and enforce per-device rate quotas so a single hijacked sensor cannot exhaust downstream queues.</p>
+<h2 id="9-3-cryptographically-signed-ota-update-pipelines">9.3 Cryptographically Signed OTA Update Pipelines</h2>
+<h3 id="9-3-1-manifest-verification-and-offline-hsm-signing">9.3.1 Manifest Verification and Offline HSM Signing</h3>
+<p>Transporting firmware over HTTPS protects against passive network tampering, but it does not protect against a compromised CDN or cloud storage bucket. Secure OTA requires detached digital signatures (Ed25519 or ECDSA P-256) over a structured manifest (such as IETF SUIT) containing the target hardware model, security version, SHA-256 payload digest, and expiration timestamp. Signing keys must reside inside an offline Hardware Security Module (HSM), never on CI/CD build runners.</p>
+<h3 id="9-3-2-anti-rollback-protection-and-a-b-fail-safe-boot">9.3.2 Anti-Rollback Protection and A/B Fail-Safe Boot</h3>
+<p>Even with valid signatures, an attacker could replay an older, legitimately signed vulnerable firmware image. Bootloaders prevent downgrade attacks by comparing the manifest&#x27;s security version against a monotonic counter stored in hardware OTP fuses or tamper-resistant flash. Dual <strong>A/B partition slots</strong> ensure that if a new image fails its post-boot health check, the bootloader rolls back cleanly to the last known-good slot without bricking the device.</p>
+<h2 id="9-4-blockchain-for-iot-security-and-ganache-application-architecture">9.4 Blockchain for IoT Security and Ganache Application Architecture</h2>
+<h3 id="9-4-1-distributed-ledger-fundamentals-and-blockchain-vs-traditional-databases">9.4.1 Distributed Ledger Fundamentals and Blockchain vs. Traditional Databases</h3>
+<p>In multi-party ecosystems—such as pharmaceutical cold-chain logistics, smart-grid energy metering, healthcare IoT audit trails, and Industrial IoT (IIoT) machinery maintenance—no single vendor or cloud operator is universally trusted by all stakeholders. A <strong>blockchain</strong> addresses this trust gap by chaining time-stamped blocks of transactions together using cryptographic hashes (such as SHA-256). Each block contains a <strong>block header</strong> (timestamp, previous block hash, and a <strong>Merkle root</strong> summarizing all transactions in the block) and a <strong>block body</strong>. Altering any historical sensor reading changes that block&#x27;s hash, invalidating every subsequent block across all participating nodes.</p>
+<p>IoT deployments typically distinguish between <strong>full nodes</strong> (gateways or cloud servers that store and validate the entire ledger) and <strong>light nodes</strong> (constrained edge devices that verify inclusion proofs against block headers without storing gigabytes of history). Consensus protocols govern how new blocks are appended: <strong>Proof of Work (PoW)</strong> consumes excessive energy for IoT, whereas <strong>Proof of Stake (PoS)</strong>, <strong>Delegated Proof of Stake (DPoS)</strong>, and permissioned Byzantine Fault Tolerant (BFT) algorithms offer predictable finality and lower latency.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Dimension</th>
+<th>Traditional Centralized Database</th>
+<th>Blockchain / Distributed Ledger</th>
+</tr></thead><tbody>
+<tr><td><strong>Data Storage</strong></td><td>Centralized tables or document stores (e.g., PostgreSQL, MongoDB)</td><td>Replicated append-only chain of hash-linked blocks across peers</td></tr>
+<tr><td><strong>Security &amp; Immutability</strong></td><td>Privileged DBA or compromised root host can alter or delete rows silently</td><td>Tamper-evident cryptographic chaining; retroactive edits break consensus</td></tr>
+<tr><td><strong>Control &amp; Governance</strong></td><td>Single organization owns schema, access policies, and backups</td><td>Shared multi-party validation with no single point of administrative override</td></tr>
+<tr><td><strong>Transparency</strong></td><td>Opaque to external partners unless audited via trusted exports</td><td>Shared verifiability for all authorized participants (public or permissioned)</td></tr>
+<tr><td><strong>Performance &amp; Cost</strong></td><td>Sub-millisecond writes, high throughput, minimal per-record overhead</td><td>Higher latency, consensus overhead, and transaction gas fees on public chains</td></tr>
+<tr><td><strong>Best IoT Security Fit</strong></td><td>High-frequency raw telemetry, private video/audio, local hub state</td><td>Cross-organization provenance, on-chain PKI credentials, immutable audit roots</td></tr>
+</tbody></table></div>
+<p>Beyond telemetry provenance, blockchain smart contracts support two additional IoT security patterns: <strong>decentralized device authentication</strong> (storing revocable device public-key fingerprints on-chain rather than relying on a single Certificate Authority) and <strong>automated intrusion response</strong> (smart contracts that automatically revoke a device&#x27;s authorization status or trigger alerts when signed anomaly reports exceed a threshold).</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-09-02-blockchain-iot-ganache.svg" alt="Figure 9.2: Blockchain-Based IoT Telemetry Pipeline Using Ganache, Solidity, Raspberry Pi, and React"/></figure>
+<p class="fig-caption"><em>Figure 9.2: Blockchain-Based IoT Telemetry Pipeline Using Ganache, Solidity, Raspberry Pi, and React.</em></p>
+<h3 id="9-4-2-end-to-end-ganache-iot-prototype-solidity-truffle-raspberry-pi-and-react">9.4.2 End-to-End Ganache IoT Prototype: Solidity, Truffle, Raspberry Pi, and React</h3>
+<p>To prototype and audit smart-contract telemetry without spending real cryptocurrency, engineers run <strong>Ganache</strong> (Quickstart Ethereum), a personal local Ethereum blockchain listening on RPC endpoint <code>http://127.0.0.1:7545</code> with ten pre-funded test accounts and instant block mining. A complete four-stage prototype connects (1) a hardened Solidity smart contract, (2) a Truffle migration script, (3) a Raspberry Pi Python <code>web3.py</code> publisher, and (4) a React.js web dashboard.</p>
+<p><strong>Step 1 — Hardened Solidity Smart Contract (<code>TemperatureStorage.sol</code>):</strong> A minimal tutorial contract that leaves <code>storeTemperature()</code> open to any caller introduces an immediate <strong>missing access-control vulnerability</strong>: any account on the network can overwrite sensor readings with fabricated values. Adding an <code>onlyAuthorizedSensor</code> modifier, an append-only <code>Reading</code> history array, and an indexed <code>TemperatureRecorded</code> event enforces writer authentication and provides an auditable timeline:</p>
+<pre><code class="lang-solidity">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract TemperatureStorage {
+    address public owner;
+    address public authorizedSensor;
+    int256 private lastTemperature;
+
+    struct Reading {
+        int256 temperature;
+        uint256 timestamp;
+        address reporter;
+    }
+
+    Reading[] private history;
+
+    event TemperatureRecorded(int256 temperature, uint256 timestamp, address indexed reporter);
+    event SensorAuthorized(address indexed newSensor);
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, &quot;Caller is not contract owner&quot;);
+        _;
+    }
+
+    modifier onlyAuthorizedSensor() {
+        require(
+            msg.sender == authorizedSensor || msg.sender == owner,
+            &quot;Caller is not an authorized IoT sensor&quot;
+        );
+        _;
+    }
+
+    constructor(address _sensorAddress) {
+        owner = msg.sender;
+        authorizedSensor = _sensorAddress;
+    }
+
+    function setAuthorizedSensor(address _newSensor) external onlyOwner {
+        require(_newSensor != address(0), &quot;Invalid zero address&quot;);
+        authorizedSensor = _newSensor;
+        emit SensorAuthorized(_newSensor);
+    }
+
+    function storeTemperature(int256 _temperature) external onlyAuthorizedSensor {
+        require(_temperature &gt;= -50 &amp;&amp; _temperature &lt;= 150, &quot;Temperature out of physical bounds&quot;);
+        lastTemperature = _temperature;
+        history.push(Reading(_temperature, block.timestamp, msg.sender));
+        emit TemperatureRecorded(_temperature, block.timestamp, msg.sender);
+    }
+
+    function getLastTemperature() external view returns (int256) {
+        return lastTemperature;
+    }
+
+    function getReadingCount() external view returns (uint256) {
+        return history.length;
+    }
+}</code></pre>
+<p><strong>Step 2 — Compiling and Deploying via Truffle (or Remix / Hardhat):</strong> Save the contract under <code>contracts/TemperatureStorage.sol</code>, configure <code>development</code> in <code>truffle-config.js</code> to point to <code>127.0.0.1:7545</code>, and deploy with a migration script (<code>migrations/2_deploy_contracts.js</code>):</p>
+<pre><code class="lang-javascript">const TemperatureStorage = artifacts.require(&quot;TemperatureStorage&quot;);
+
+module.exports = function (deployer, _network, accounts) {
+  // Designate Ganache account[0] as the authorized Raspberry Pi sensor identity
+  const sensorAccount = accounts[0];
+  deployer.deploy(TemperatureStorage, sensorAccount);
+};</code></pre>
+<p>Run <code>truffle compile</code> followed by <code>truffle migrate --network development</code> to deploy onto Ganache and record the resulting contract address and Application Binary Interface (ABI). For rapid single-file prototyping, engineers can alternatively compile and deploy in <strong>Remix IDE</strong> (<code>https://remix.ethereum.org/</code>) connected to Ganache, or use <strong>Hardhat</strong> for automated Solidity unit tests.</p>
+<p><strong>Step 3 — Raspberry Pi Python <code>web3.py</code> Telemetry Client (<code>rpi_blockchain_sensor.py</code>):</strong> On the Raspberry Pi (or Linux lab VM), install <code>web3</code> inside a Python virtual environment (<code>pip install web3</code>), connect to Ganache&#x27;s HTTP RPC provider, and submit signed transactions while waiting for each receipt:</p>
+<pre><code class="lang-python">import os
+import random
+import time
+from web3 import Web3
+
+RPC_URL = os.getenv(&quot;GANACHE_RPC_URL&quot;, &quot;http://127.0.0.1:7545&quot;)
+CONTRACT_ADDRESS = os.getenv(&quot;CONTRACT_ADDRESS&quot;, &quot;0x0000000000000000000000000000000000000000&quot;)
+
+CONTRACT_ABI = [
+    {
+        &quot;inputs&quot;: [{&quot;internalType&quot;: &quot;int256&quot;, &quot;name&quot;: &quot;_temperature&quot;, &quot;type&quot;: &quot;int256&quot;}],
+        &quot;name&quot;: &quot;storeTemperature&quot;,
+        &quot;outputs&quot;: [],
+        &quot;stateMutability&quot;: &quot;nonpayable&quot;,
+        &quot;type&quot;: &quot;function&quot;,
+    },
+    {
+        &quot;inputs&quot;: [],
+        &quot;name&quot;: &quot;getLastTemperature&quot;,
+        &quot;outputs&quot;: [{&quot;internalType&quot;: &quot;int256&quot;, &quot;name&quot;: &quot;&quot;, &quot;type&quot;: &quot;int256&quot;}],
+        &quot;stateMutability&quot;: &quot;view&quot;,
+        &quot;type&quot;: &quot;function&quot;,
+    },
+]
+
+web3 = Web3(Web3.HTTPProvider(RPC_URL))
+assert web3.is_connected(), f&quot;Failed to connect to Ganache at {RPC_URL}&quot;
+
+sensor_account = web3.eth.accounts[0]
+contract = web3.eth.contract(
+    address=Web3.to_checksum_address(CONTRACT_ADDRESS),
+    abi=CONTRACT_ABI,
+)
+
+def publish_reading(temp_celsius: int) -&gt; str:
+    tx_hash = contract.functions.storeTemperature(temp_celsius).transact({&quot;from&quot;: sensor_account})
+    receipt = web3.eth.wait_for_transaction_receipt(tx_hash)
+    return receipt.transactionHash.hex()
+
+if __name__ == &quot;__main__&quot;:
+    # Replace random.randint with real DHT22/DS18B20 GPIO sensor readout on Raspberry Pi
+    sample_temp = random.randint(20, 30)
+    tx_hex = publish_reading(sample_temp)
+    print(f&quot;Stored {sample_temp} C in tx {tx_hex}&quot;)</code></pre>
+<p><strong>Step 4 — React.js Verification Dashboard (<code>App.js</code>):</strong> A lightweight React frontend (<code>npx create-react-app iot-dashboard &amp;&amp; npm install web3</code>) queries <code>getLastTemperature().call()</code> directly from the ledger without modifying state or spending gas. Note a common porting pitfall when copying ABI snippets from Python into JavaScript: Python booleans (<code>True</code>/<code>False</code>) cause immediate syntax errors in JavaScript and must be written as lowercase JSON booleans (<code>true</code>/<code>false</code>):</p>
+<pre><code class="lang-javascript">import React, { useEffect, useState } from &quot;react&quot;;
+import Web3 from &quot;web3&quot;;
+
+const RPC_URL = process.env.REACT_APP_GANACHE_RPC || &quot;http://127.0.0.1:7545&quot;;
+const CONTRACT_ADDRESS = process.env.REACT_APP_CONTRACT_ADDRESS || &quot;0xYourDeployedContractAddress&quot;;
+const CONTRACT_ABI = [
+  {
+    inputs: [],
+    name: &quot;getLastTemperature&quot;,
+    outputs: [{ internalType: &quot;int256&quot;, name: &quot;&quot;, type: &quot;int256&quot; }],
+    stateMutability: &quot;view&quot;,
+    type: &quot;function&quot;,
+  },
+];
+
+export default function App() {
+  const [temperature, setTemperature] = useState(&quot;Loading...&quot;);
+
+  useEffect(() =&gt; {
+    const loadTemperature = async () =&gt; {
+      const web3 = new Web3(RPC_URL);
+      const contract = new web3.eth.Contract(CONTRACT_ABI, CONTRACT_ADDRESS);
+      const latest = await contract.methods.getLastTemperature().call();
+      setTemperature(`${latest} °C`);
+    };
+    loadTemperature();
+  }, []);
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;IoT Blockchain Telemetry Dashboard&lt;/h1&gt;
+      &lt;p&gt;Latest Verified Temperature: {temperature}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<h3 id="9-4-3-security-hardening-testnet-lifecycle-and-off-chain-anchoring-trade-offs">9.4.3 Security Hardening, Testnet Lifecycle, and Off-Chain Anchoring Trade-Offs</h3>
+<p>Moving from a local Ganache prototype to production requires addressing four architectural realities:</p>
+<ol>
+<li><strong>Smart-Contract Access Control and Bounds Checking:</strong> Never deploy unguarded state-mutating functions. Enforce <code>onlyAuthorizedSensor</code> (or role-based OpenZeppelin <code>AccessControl</code>) and physical sanity bounds (<code>-50</code> to <code>150</code> °C) so compromised or unauthorized accounts cannot poison on-chain state.</li>
+<li><strong>Private Key Custody and Wallet Separation:</strong> Ganache&#x27;s unlocked local accounts (<code>web3.eth.accounts[0]</code>) exist solely for local testing. In production, bind each device&#x27;s signing key inside a hardware secure element (Chapter 10), never commit private keys to Git, and integrate <strong>MetaMask</strong> or hardware wallets for human administrative actions such as <code>setAuthorizedSensor()</code>.</li>
+<li><strong>Public Testnet Hygiene:</strong> When testing beyond localhost, deploy to active Ethereum testnets such as <strong>Sepolia</strong> rather than deprecated legacy networks like Goerli.</li>
+<li><strong>Off-Chain Storage with Merkle-Root Anchoring:</strong> Public blockchains impose gas fees, block latency, and global data visibility—making raw high-frequency sensor writes impractical and a privacy hazard for sensitive healthcare or residential data. Production IoT architectures keep raw telemetry encrypted off-chain (in a hardened database or object store) and periodically anchor a single SHA-256 <strong>Merkle root</strong> of each telemetry batch on-chain, combining high throughput and privacy with cryptographic non-repudiation.</li>
+</ol>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>Compare the customer&#x27;s security responsibilities when running a Raspberry Pi telemetry backend on IaaS (EC2 + NGINX + MongoDB) versus PaaS (AWS IoT Core).</li>
+<li>Why is HTTPS transport alone insufficient to guarantee the authenticity of an Over-the-Air firmware update?</li>
+<li>Explain the purpose of hardware monotonic counters and dual A/B flash partitions in a resilient OTA update pipeline.</li>
+<li>In the Ganache <code>TemperatureStorage.sol</code> smart contract, what attack becomes possible if <code>storeTemperature()</code> omits the <code>onlyAuthorizedSensor</code> modifier, and how should device private keys be managed when moving from Ganache to production?</li>
+<li>When does anchoring IoT telemetry Merkle roots in a blockchain smart contract add genuine security value compared to a traditional database, and why should raw sensitive telemetry remain off-chain?</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Preface — Smart Things Security</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-root="">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="preface.html" class="active">Preface</a></li>
+<li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="preface">Preface</h1>
+<p><strong>Smart Things Security: Architectures, Protocols, Firmware, and Threat Defense</strong> <strong>Edition:</strong> First Edition (Version 1.0, 2026) <strong>Author:</strong> Yau Ka Cheung <strong>Copyright:</strong> © 2026 Yau Ka Cheung. All rights reserved.</p>
+<p>Connected embedded devices now mediate physical safety, domestic privacy, clinical telemetry, and industrial control. Unlike traditional server software, a smart device exposes a stacked attack surface spanning printed circuit board debug headers, external flash chips, low-power radios, companion mobile applications, and multi-tenant cloud APIs. Defending these systems requires hands-on fluency across hardware, firmware, networking, cryptography, and operational monitoring.</p>
+<h2 id="who-this-book-is-for">Who This Book Is For</h2>
+<p>This book is written for embedded security engineers, penetration testers, IoT architects, and upper-division computer science readers who want a systematic, hands-on reference for auditing and hardening connected devices. Readers should be comfortable with Linux command-line tooling, foundational C, Python, and JavaScript syntax, and core TCP/IP networking.</p>
+<h2 id="how-the-book-is-organized">How the Book Is Organized</h2>
+<p>The twelve chapters follow the silicon-to-cloud anatomy of a modern smart device, paired with five consolidated hands-on labs and three technical appendices:</p>
+<ul>
+<li><strong>Chapters 1–4</strong> establish the four-tier IoT reference architecture, STRIDE/DREAD threat modeling, physical hardware interfaces (UART, JTAG, SWD, SPI/I2C) and fault injection, Raspberry Pi OS and GPIO hardening, static firmware unpacking (Linux SquashFS/JFFS2 and bare-metal RTOS) with <code>binwalk</code>, Firmwalker, and SBOM/VEX, QEMU emulation, AFL++ fuzzing, and authorized vulnerability scanning.</li>
+<li><strong>Chapters 5–7</strong> examine wireless and application protocols: Bluetooth Low Energy (BLE) and Bluetooth 6.0 Channel Sounding, Zigbee 3.0, Z-Wave S2, Thread 1.4, Wi-Fi DPP/WPA3-SAE/Wi-Fi 7, cellular IoT (NB-IoT, LTE-M, 5G RedCap/eSIM), LoRaWAN and LoRa V2X, MQTT 5.0 over mutual TLS, CoAP/OSCORE, OAuth 2.0/JWT, and Matter 1.4–1.6.</li>
+<li><strong>Chapters 8–10</strong> cover smart home hubs, hardening Raspberry Pi Node.js (Hapi.js/Express) and MongoDB APIs behind an NGINX TLS reverse proxy, cloud provisioning, cryptographically signed OTA update pipelines, Ganache/Solidity blockchain telemetry, finalized lightweight authenticated encryption (NIST SP 800-232 ASCON), hardware roots of trust, and post-quantum readiness (FIPS 203/204/205).</li>
+<li><strong>Chapters 11–12</strong> address operational defense: IoT botnet mechanics, landmark real-world IoT attacks (2010–2026), Raspberry Pi Edge AI (TensorFlow Lite) and ML anomaly detection, Industrial IoT (SCADA/PLC), incident response, Privacy by Design, Healthcare IoMT/HIPAA, global regulations (ETSI EN 303 645, GDPR, CCPA, UK PSTI, EU CRA, FCC U.S. Cyber Trust Mark), and automated SBOM/HBOM/VEX lifecycles.</li>
+</ul>
+<h2 id="ethics-authorized-testing-and-disclaimer">Ethics, Authorized Testing, and Disclaimer</h2>
+<p>Every assessment technique, packet capture workflow, and firmware audit exercise in this book is intended strictly for devices you personally own or systems for which you hold explicit written authorization. All example malicious domains, URLs, and IP addresses in threat analysis sections are defanged (<code>hxxp://</code>, <code>[.]</code>) to prevent accidental network resolution or execution. The author assumes no liability for unauthorized or unsafe use of hardware probes, RF tools, or testing scripts.</p>
+<h2 id="about-the-author">About the Author</h2>
+<p><strong>Yau Ka Cheung</strong> is a computer science educator and security practitioner specializing in cybersecurity, smart things and IoT security, malware analysis, digital forensics, cloud security, and full-stack secure engineering. He designs hands-on hardware, firmware, and protocol defense curricula centered on reproducible open-source tooling and Raspberry Pi edge testbeds.</p>
+<h2 id="version-history-and-errata">Version History and Errata</h2>
+<ul>
+<li><strong>Version 1.0 (2026):</strong> Initial First Edition release featuring 12 chapters, 16 original vector diagrams, 5 standalone hands-on labs, 3 technical appendices, glossary, and standards bibliography.</li>
+</ul></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html" class="active">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-5-short-range-wireless-security-ble-zigbee-z-wave-and-thread">Chapter 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Analyze Bluetooth Low Energy (BLE) advertising packets, GATT services, and pairing security modes in Wireshark and Python.</li>
+<li>Differentiate BLE Legacy Pairing weaknesses from LE Secure Connections (P-256 ECDH) and explain how <strong>Bluetooth 6.0 Channel Sounding</strong> defeats relay attacks.</li>
+<li>Evaluate Zigbee 3.0 Install Codes, Z-Wave S2 security classes, and <strong>Thread 1.4</strong> IPv6/DTLS commissioning models.</li>
+<li>Compare link encryption, pairing trust anchors, and downgrade resilience across major smart home short-range radios.</li>
+</ul>
+<h2 id="5-1-bluetooth-low-energy-ble-architecture-and-threats">5.1 Bluetooth Low Energy (BLE) Architecture and Threats</h2>
+<p>BLE dominates battery-powered wearables, smart locks, and initial Wi-Fi onboarding flows because of its ultra-low duty cycle and native smartphone support.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-05-01-short-range-wireless-stacks.svg" alt="Figure 5.1: Short-Range Wireless Protocol Stack and Security Layers"/></figure>
+<p class="fig-caption"><em>Figure 5.1: Short-Range Wireless Protocol Stack and Security Layers.</em></p>
+<h3 id="5-1-1-advertising-scanning-and-gatt-enumeration">5.1.1 Advertising, Scanning, and GATT Enumeration</h3>
+<p>Peripheral devices broadcast advertising packets on channels <code>37</code>, <code>38</code>, and <code>39</code>. Once connected, data is exposed via the Generic Attribute Profile (GATT) as Services and Characteristics identified by UUIDs. Many low-cost devices leave sensitive Write characteristics (such as unlock commands or OTA triggers) accessible without requiring link-layer encryption or authentication. During an authorized audit on a device you own, inspect GATT services programmatically with Python <code>bleak</code> or filter captures in Wireshark:</p>
+<pre><code class="lang-python"># Authorized GATT service &amp; characteristic property audit using bleak
+import asyncio
+from bleak import BleakClient
+
+async def audit_gatt(address: str):
+    async with BleakClient(address) as client:
+        for svc in client.services:
+            print(f&quot;[Service] {svc.uuid}&quot;)
+            for ch in svc.characteristics:
+                props = &quot;,&quot;.join(ch.properties)
+                print(f&quot;  [Char] {ch.uuid} handle=0x{ch.handle:04x} props={props}&quot;)
+
+asyncio.run(audit_gatt(&quot;AA:BB:CC:DD:EE:FF&quot;))</code></pre>
+<h3 id="5-1-2-pairing-weaknesses-legacy-vs-le-secure-connections">5.1.2 Pairing Weaknesses: Legacy vs. LE Secure Connections</h3>
+<p>BLE Legacy Pairing derives the Short Term Key (STK) from a 6-digit Temporary Key (TK) or zero-value Just Works TK, allowing passive eavesdroppers who capture the pairing exchange to brute-force the Long Term Key (LTK) offline in seconds. <strong>LE Secure Connections</strong> mitigates passive eavesdropping using P-256 Elliptic Curve Diffie-Hellman (ECDH), though Just Works pairing still lacks active man-in-the-middle (MITM) protection. Inspect captured BLE traffic with <code>tshark</code>:</p>
+<pre><code class="lang-bash"># Audit BLE pairing AuthReq flags (SC and MITM bits) and unencrypted ATT writes
+tshark -r ble-capture.pcap -Y &quot;btsmp.opcode == 0x01 || btsmp.opcode == 0x02&quot; -T fields -e btsmp.sc_flag -e btsmp.mitm_flag
+tshark -r ble-capture.pcap -Y &quot;btatt.opcode == 0x12 || btatt.opcode == 0x52&quot;</code></pre>
+<h3 id="5-1-3-bluetooth-6-0-channel-sounding-and-relay-attack-defense">5.1.3 Bluetooth 6.0 Channel Sounding and Relay-Attack Defense</h3>
+<p>Even when LE Secure Connections encrypts the link, passive proximity systems (such as smart door locks and keyless vehicle entry) that rely on Received Signal Strength Indicator (RSSI) remain vulnerable to <strong>relay and signal-amplification attacks</strong>, where two colluding attackers bridge the radio signal between a homeowner&#x27;s phone inside a house and a front door or car outside.</p>
+<p><strong>Bluetooth Core 6.0 Channel Sounding</strong> (further hardened in subsequent 6.x revisions) directly addresses relay attacks by combining two cross-validated physical-layer ranging techniques (<a href="https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-DEVELOP-SECURE-ACCURATE-APPS-MCX-W72">NXP</a>, <a href="https://www.newtec.de/en/news/bluetooth-le-neu-gedacht-6er-generation">NewTec</a>):</p>
+<ul>
+<li><strong>Round Trip Time (RTT):</strong> Exchanges encrypted, time-stamped packets whose physical time-of-flight cannot be shortened by an attacker, establishing a secure upper bound on distance.</li>
+<li><strong>Phase-Based Ranging (PBR):</strong> Measures phase shifts across multiple 2.4 GHz radio frequencies to refine distance estimation to roughly <strong>±0.5 meters</strong> in open air.</li>
+</ul>
+<p>Cross-validating PBR against encrypted RTT prevents an attacker from spoofing proximity with a relay bridge, making Channel Sounding an essential control for modern BLE smart locks and automotive digital keys.</p>
+<h2 id="5-2-zigbee-security-model">5.2 Zigbee Security Model</h2>
+<h3 id="5-2-1-network-keys-and-trust-center-link-keys">5.2.1 Network Keys and Trust Center Link Keys</h3>
+<p>Zigbee operates over IEEE 802.15.4 and uses AES-128-CCM* for frame encryption and integrity. A coordinator acts as the Trust Center and distributes a shared <strong>Network Key</strong> to joining devices. Historically, many Zigbee Home Automation (ZHA) devices encrypted the initial Network Key transport using a publicly known default Trust Center Link Key (<code>ZigBeeAlliance09</code>), allowing any nearby sniffer filtering <code>wpan &amp;&amp; zbee_aps</code> to capture the Network Key during pairing.</p>
+<h3 id="5-2-2-zigbee-3-0-install-codes">5.2.2 Zigbee 3.0 Install Codes</h3>
+<p>Zigbee 3.0 addresses default key exposure by requiring out-of-band <strong>Install Codes</strong> (printed as QR codes on each device) to derive a unique pre-configured link key before joining the mesh.</p>
+<h2 id="5-3-z-wave-security-s0-vs-s2">5.3 Z-Wave Security (S0 vs. S2)</h2>
+<h3 id="5-3-1-legacy-z-wave-s0-limitations">5.3.1 Legacy Z-Wave S0 Limitations</h3>
+<p>Operating in sub-GHz bands (<code>908.42 MHz</code> in North America), legacy Z-Wave S0 transmitted its network key encrypted with an all-zero temporary key during inclusion, enabling trivial interception and downgrade attacks against dual-mode devices.</p>
+<h3 id="5-3-2-z-wave-security-2-s2">5.3.2 Z-Wave Security 2 (S2)</h3>
+<p>Z-Wave S2 introduces Curve25519 ECDH key exchange, Device-Specific Keys (DSK) verified via QR code or 5-digit PIN, and segmented security classes (<strong>Access Control</strong>, <strong>Authenticated</strong>, <strong>Unauthenticated</strong>) to prevent a compromised light bulb from unlocking a door.</p>
+<h2 id="5-4-thread-mesh-networking-and-protocol-comparison">5.4 Thread Mesh Networking and Protocol Comparison</h2>
+<p>Thread runs IPv6 over 6LoWPAN on IEEE 802.15.4 radios with no single point of failure. Devices join via a DTLS-secured commissioning handshake authenticated with a device-specific passphrase (<code>PSKd</code>), establishing AES-128-CCM link security and serving as the low-power mesh foundation for Matter. <strong>Thread 1.4</strong> (now mandated for Matter 1.4.2+ Border Routers) standardizes secure credential sharing across multi-vendor border routers so smart homes form a single resilient IPv6 mesh instead of isolated vendor islands, while supporting higher device density (<a href="https://talkingiot.io/matter-1-4-beyond-smart-home-industrial-and-commercial-use/">TalkingIoT</a>).</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Protocol</th>
+<th>PHY / Band</th>
+<th>Commissioning Anchor</th>
+<th>Link Encryption</th>
+<th>Key Security Differentiator</th>
+</tr></thead><tbody>
+<tr><td><strong>BLE (LE SC / 6.0)</strong></td><td>2.4 GHz (Ch. 37–39 adv)</td><td>P-256 ECDH + Numeric/Passkey</td><td>AES-128-CCM</td><td><code>SC=1</code>/<code>MITM=1</code> + Bluetooth 6.0 Channel Sounding (RTT + PBR) against relay attacks</td></tr>
+<tr><td><strong>Zigbee 3.0</strong></td><td>2.4 GHz IEEE 802.15.4</td><td>Out-of-band Install Code (QR)</td><td>AES-128-CCM*</td><td>Eliminates legacy <code>ZigBeeAlliance09</code> default link key exposure</td></tr>
+<tr><td><strong>Z-Wave S2</strong></td><td>Sub-GHz (~908 MHz)</td><td>Curve25519 ECDH + DSK PIN/QR</td><td>AES-128-CCM</td><td>Three isolated security classes block cross-device escalation</td></tr>
+<tr><td><strong>Thread 1.4</strong></td><td>2.4 GHz IEEE 802.15.4</td><td>DTLS with device <code>PSKd</code></td><td>AES-128-CCM</td><td>Native IPv6/6LoWPAN mesh with standardized cross-vendor Border Router credential sharing</td></tr>
+</tbody></table></div>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>Why is BLE Legacy Pairing with a 6-digit passkey still vulnerable to an attacker who passively records the pairing frames?</li>
+<li>How does <strong>Bluetooth 6.0 Channel Sounding</strong> combine Round Trip Time (RTT) and Phase-Based Ranging (PBR) to defeat relay attacks against smart locks?</li>
+<li>What vulnerability did the default <code>ZigBeeAlliance09</code> Trust Center Link Key introduce, and how do Zigbee 3.0 Install Codes mitigate it?</li>
+<li>Compare Z-Wave S2 security classes with Thread 1.4&#x27;s DTLS commissioning and unified Border Router credential model.</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

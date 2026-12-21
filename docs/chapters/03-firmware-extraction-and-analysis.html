@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html" class="active">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-3-firmware-acquisition-unpacking-static-analysis-and-iot-forensics">Chapter 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Acquire firmware images legally from vendor support portals, OTA traffic captures, mobile app bundles, or hardware flash dumps.</li>
+<li>Identify file formats, compression headers, and embedded filesystems using Shannon entropy analysis and <code>binwalk</code> signature scanning.</li>
+<li>Unpack SquashFS, JFFS2, UBIFS, and CPIO root filesystems, triage bare-metal RTOS binaries (FreeRTOS/ESP32/STM32), and run automated static audits with <strong>Firmwalker</strong>.</li>
+<li>Generate Software Bills of Materials (SBOMs) paired with Vulnerability Exploitability eXchange (VEX) assessments and execute embedded Linux forensic triage.</li>
+</ul>
+<h2 id="3-1-firmware-acquisition-channels">3.1 Firmware Acquisition Channels</h2>
+<p>Before analyzing device internals, an engineer must obtain a clean copy of the firmware image through the least destructive available path.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-03-01-firmware-analysis-pipeline.svg" alt="Figure 3.1: End-to-End Firmware Extraction and Static Audit Pipeline"/></figure>
+<p class="fig-caption"><em>Figure 3.1: End-to-End Firmware Extraction and Static Audit Pipeline.</em></p>
+<h3 id="3-1-1-public-downloads-and-ota-interception">3.1.1 Public Downloads and OTA Interception</h3>
+<p>Many vendors publish firmware archives (such as TP-Link <code>TL-WR1043N</code> <code>.bin</code> update bundles) on support portals or distribute them over HTTP/HTTPS endpoints queried by companion apps. Capturing the update manifest URL during a routine update check often yields an unencrypted firmware image without opening the enclosure.</p>
+<h3 id="3-1-2-hardware-flash-extraction">3.1.2 Hardware Flash Extraction</h3>
+<p>When vendor updates are encrypted at rest, dumping raw SPI NOR or eMMC flash after boot—or extracting the image via an unlocked bootloader—provides the runtime binaries stored on the device.</p>
+<h2 id="3-2-entropy-analysis-and-binary-triage">3.2 Entropy Analysis and Binary Triage</h2>
+<h3 id="3-2-1-interpreting-shannon-entropy-plots">3.2.1 Interpreting Shannon Entropy Plots</h3>
+<p>Computing block-level Shannon entropy (<code>binwalk -E firmware.bin</code>) distinguishes plaintext code and configuration regions (low-to-medium entropy, <code>0.2–0.65</code>) from compressed SquashFS/LZMA payloads (high entropy <code>0.75–0.94</code> with structural dips between partitions) and encrypted sections (flat entropy near <code>0.99–1.0</code> across the entire block range).</p>
+<h3 id="3-2-2-signature-scanning-and-partition-extraction">3.2.2 Signature Scanning and Partition Extraction</h3>
+<p>Tools such as <code>binwalk</code>, <code>file</code>, and <code>strings</code> scan for magic bytes identifying U-Boot headers, Linux zImage/uImage kernels, SquashFS superblocks, and JFFS2 nodes. Always verify offsets manually because false-positive signatures occur inside random data:</p>
+<pre><code class="lang-bash"># Inspect firmware signatures and unpack embedded filesystems
+binwalk wr1043nv5-up-ver1-0-3-P1.bin
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+512           0x200           uImage header, header size: 64 bytes, OS: Linux, CPU: MIPS
+1310720       0x140000        Squashfs filesystem, little endian, version 4.0, compression:xz
+
+# Extract partitions cleanly into _wr1043nv5-up-ver1-0-3-P1.bin.extracted/squashfs-root/
+binwalk -e wr1043nv5-up-ver1-0-3-P1.bin</code></pre>
+<h2 id="3-3-unpacking-embedded-filesystems-and-bare-metal-rtos-images">3.3 Unpacking Embedded Filesystems and Bare-Metal RTOS Images</h2>
+<h3 id="3-3-1-read-only-and-flash-specific-filesystems">3.3.1 Read-Only and Flash-Specific Filesystems</h3>
+<p>Embedded Linux devices commonly store the root filesystem in compressed read-only <strong>SquashFS</strong> images paired with a writable <strong>JFFS2</strong> or <strong>UBIFS</strong> overlay for persistent user settings. Choosing the right extraction tool depends on the flash storage layout:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Format / Target</th>
+<th>Typical Storage</th>
+<th>Read/Write Mode</th>
+<th>Primary Extraction / Analysis Tools</th>
+<th>Common Forensic Artifacts</th>
+</tr></thead><tbody>
+<tr><td><strong>SquashFS</strong></td><td>SPI NOR / NAND</td><td>Read-only compressed</td><td><code>unsquashfs</code>, <code>binwalk -e</code></td><td>Default <code>/etc/shadow</code>, web CGI binaries, hardcoded certs</td></tr>
+<tr><td><strong>JFFS2</strong></td><td>Raw NOR / small NAND</td><td>Writable log-structured</td><td><code>jefferson</code>, <code>mtd</code> loopback</td><td>User Wi-Fi PSKs, modified <code>/etc/config</code>, persisted malware</td></tr>
+<tr><td><strong>UBIFS</strong></td><td>Large raw NAND</td><td>Writable wear-leveled</td><td><code>ubi_reader</code> (<code>ubireader_extract_files</code>)</td><td>Runtime logs, cloud pairing tokens, OTA staging directories</td></tr>
+<tr><td><strong>CPIO / initramfs</strong></td><td>Kernel RAM disk</td><td>Volatile RAM root</td><td><code>cpio -idmv</code>, <code>binwalk -e</code></td><td>Early boot scripts, NVRAM initialization, decryption wrappers</td></tr>
+<tr><td><strong>Bare-Metal RTOS</strong></td><td>Internal MCU flash</td><td>Flat monolithic binary</td><td>Ghidra, <code>arm-none-eabi-objdump</code>, <code>esptool</code></td><td>Vector tables, hardcoded API keys, BLE/Wi-Fi GATT handlers</td></tr>
+</tbody></table></div>
+<h3 id="3-3-2-handling-obfuscated-and-encrypted-firmware">3.3.2 Handling Obfuscated and Encrypted Firmware</h3>
+<p>When a vendor encrypts firmware updates with a static symmetric key, older unencrypted firmware versions—or the decryption binary extracted from an earlier release—frequently contain the decryption routine and key material needed to unpack newer updates.</p>
+<h3 id="3-3-3-bare-metal-rtos-firmware-analysis-esp32-stm32-freertos">3.3.3 Bare-Metal RTOS Firmware Analysis (ESP32, STM32, FreeRTOS)</h3>
+<p>Low-power sensors, smart plugs, and door locks frequently run <strong>FreeRTOS</strong>, <strong>Zephyr</strong>, or bare-metal firmware on ARM Cortex-M (STM32, nRF52) or Xtensa/RISC-V (ESP32) microcontrollers rather than Linux. Because bare-metal dumps lack ELF headers and filesystems, analysts recover structure in three steps:</p>
+<ol>
+<li><strong>Identify Architecture and Base Load Address:</strong> On ARM Cortex-M binaries, word 0 is the Initial Stack Pointer (<code>0x2000xxxx</code> in SRAM) and word 1 is the Reset Handler pointing into flash (commonly <code>0x08000000</code> on STM32). Cross-referencing string pointers confirms the exact base address.</li>
+<li><strong>Load into Ghidra with Correct Memory Maps:</strong> Define separate Flash (RX) and SRAM (RW) segments plus Peripheral MMIO regions (<code>0x40000000</code>) so decompiled functions resolve GPIO, UART, and crypto register accesses cleanly.</li>
+<li><strong>Audit Hardcoded Secrets and Command Parsers:</strong> Search for MQTT/HTTPS endpoints, static AES keys, AT-command handlers, and BLE GATT characteristic write callbacks lacking bounds or authentication checks.</li>
+</ol>
+<h2 id="3-4-automated-and-manual-static-security-auditing">3.4 Automated and Manual Static Security Auditing</h2>
+<h3 id="3-4-1-automated-triage-with-firmwalker">3.4.1 Automated Triage with Firmwalker</h3>
+<p>Once a root filesystem is unpacked, running <strong>Firmwalker</strong> from outside the extracted tree accelerates discovery of credentials, keys, configs, and embedded web server roots (<code>lighttpd</code>, <code>uhttpd</code>, <code>boa</code>):</p>
+<pre><code class="lang-bash"># Keep firmwalker.sh OUTSIDE squashfs-root/ to avoid self-scanning
+chmod 0700 firmwalker.sh
+./firmwalker.sh ../_firmware.extracted/squashfs-root/ ../firmwalker-report.txt</code></pre>
+<p>A typical Firmwalker triage report flags high-priority targets immediately:</p>
+<pre><code class="lang-text">***Search for password files***
+/etc/passwd
+/etc/shadow
+***Search for Unix-MD5 hashes***
+/etc/shadow:root:$1$8xK9pL2a$...:17120:0:99999:7:::
+***Search for SSL related files***
+/etc/ssl/server.key
+/etc/ssl/server.crt
+***Search for web servers***
+/usr/sbin/lighttpd</code></pre>
+<h3 id="3-4-2-binary-vulnerability-triage-sboms-and-vex-filtering">3.4.2 Binary Vulnerability Triage, SBOMs, and VEX Filtering</h3>
+<p>Inspect extracted ELF binaries with <code>file</code>, <code>readelf</code>, and <code>checksec</code> to check CPU architecture, endianness, exploit mitigations (<code>NX</code>, <code>PIE</code>, <code>RELRO</code>, stack canaries), and unsafe C imports (<code>system()</code>, <code>popen()</code>, <code>strcpy()</code>, <code>sprintf()</code>):</p>
+<pre><code class="lang-bash"># Confirm target architecture, endianness, and stack execution policy (GNU_STACK)
+file squashfs-root/bin/busybox
+readelf -lW squashfs-root/usr/sbin/httpd | grep -E &quot;GNU_STACK|GNU_RELRO&quot;
+readelf -sW squashfs-root/usr/sbin/httpd | grep -E &quot;system|popen|strcpy|sprintf&quot;</code></pre>
+<p>Extracting package version strings (<code>busybox</code>, <code>dropbear</code>, <code>dnsmasq</code>, <code>openssl</code>) enables immediate CVE matching and Software Bill of Materials (<strong>SBOM</strong>) generation. Because embedded toolchains often compile out unused features, pairing an SBOM with <strong>Vulnerability Exploitability eXchange (VEX)</strong> documents lets engineering teams record machine-readable proof when a listed library CVE is <code>not_affected</code> (for example, when a vulnerable OpenSSL cipher or CLI applet is stripped at build time), keeping remediation focused on genuinely reachable flaws.</p>
+<h2 id="3-5-embedded-linux-iot-forensics">3.5 Embedded Linux IoT Forensics</h2>
+<h3 id="3-5-1-regular-vs-compromised-device-forensics">3.5.1 Regular vs. Compromised Device Forensics</h3>
+<p>IoT forensics extends static firmware analysis to live or seized embedded Linux devices:</p>
+<ul>
+<li><strong>Regular Device Investigation:</strong> Compare the mounted read-only root filesystem against the writable overlay (<code>/overlay</code>, <code>/jffs</code>, <code>/etc/config</code>) to recover Wi-Fi credentials, paired device lists, and event logs.</li>
+<li><strong>Compromised Device Forensics:</strong> Answer <em>When, Where, What, and How</em> by diffing the live filesystem against a known-good vendor firmware image to spot modified startup scripts (<code>/etc/rc.local</code>), unauthorized binaries in <code>/tmp</code> or <code>/var/run</code>, suspicious cron jobs, and anomalous listening daemons—the exact persistence indicators observed in real-world router implants such as VPNFilter (Chapter 11).</li>
+</ul>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>How does a Shannon entropy plot help distinguish an LZMA-compressed SquashFS image from an AES-encrypted firmware blob?</li>
+<li>How does triaging a bare-metal ARM Cortex-M RTOS firmware dump in Ghidra differ from unpacking an embedded Linux SquashFS image?</li>
+<li>What specific artifact categories does <strong>Firmwalker</strong> automate during an extracted <code>squashfs-root/</code> audit, and why must the script reside outside the target directory?</li>
+<li>How does pairing a CycloneDX/SPDX SBOM with VEX (Vulnerability Exploitability eXchange) statements improve CVE triage for embedded firmware?</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chapter 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness — Smart Things Security</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-root="../">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../index.html">Smart Things Security</a>
+        <p class="author">Yau Ka Cheung</p>
+      </div>
+      <div class="search-box">
+        <input id="site-search" type="search" placeholder="Search book and labs..." aria-label="Search"/>
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <nav><div class="nav-group"><h3>Overview</h3><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../preface.html">Preface</a></li>
+<li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="../diagrams/index.html">Diagram Index</a></li>
+</ul></div>
+<div class="nav-group"><h3>Chapters</h3><ul>
+<li><a href="../chapters/01-iot-architectures-and-threat-landscape.html">Ch. 1: IoT Architectures and Threat Landscape</a></li>
+<li><a href="../chapters/02-hardware-and-embedded-security.html">Ch. 2: Embedded Hardware Interfaces, Raspberry Pi GPIO, and Physical Attacks</a></li>
+<li><a href="../chapters/03-firmware-extraction-and-analysis.html">Ch. 3: Firmware Acquisition, Unpacking, Static Analysis, and IoT Forensics</a></li>
+<li><a href="../chapters/04-firmware-emulation-and-dynamic-testing.html">Ch. 4: Firmware Emulation, Vulnerability Scanning, and Dynamic Testing</a></li>
+<li><a href="../chapters/05-short-range-wireless-ble-zigbee-zwave.html">Ch. 5: Short-Range Wireless Security: BLE, Zigbee, Z-Wave, and Thread</a></li>
+<li><a href="../chapters/06-wifi-cellular-and-lpwan-security.html">Ch. 6: Wi-Fi, Cellular IoT, and LPWAN Security</a></li>
+<li><a href="../chapters/07-iot-application-protocols-mqtt-coap-matter.html">Ch. 7: IoT Application Protocols: MQTT, CoAP, Matter, and Token Auth</a></li>
+<li><a href="../chapters/08-smart-home-hubs-and-mobile-companions.html">Ch. 8: Smart Home Hubs, Companion Apps, and Raspberry Pi API Gateways</a></li>
+<li><a href="../chapters/09-iot-cloud-backends-and-ota-updates.html">Ch. 9: Cloud Backends, Provisioning, Blockchain Telemetry, and Secure OTA Updates</a></li>
+<li><a href="../chapters/10-cryptography-and-hardware-roots-of-trust.html" class="active">Ch. 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</a></li>
+<li><a href="../chapters/11-iot-botnets-telemetry-and-incident-response.html">Ch. 11: IoT Botnets, Real-World Attacks, Edge AI Defense, IIoT Threats, and Incident Response</a></li>
+<li><a href="../chapters/12-iot-privacy-compliance-and-secure-lifecycle.html">Ch. 12: Privacy Engineering, Healthcare IoMT, Compliance, and Future IoT Governance</a></li>
+</ul></div>
+<div class="nav-group"><h3>Hands-On Lab Manual</h3><ul>
+<li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+<li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+<li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+<li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+<li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+<li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+<li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+<li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+<li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+<li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+<li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+<li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+<li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+<li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+</ul></div>
+<div class="nav-group"><h3>Reference</h3><ul>
+<li><a href="../appendices/appendix-a-iot-lab-environment-setup.html">Appendix A: Lab Setup</a></li>
+<li><a href="../appendices/appendix-b-hardware-and-protocol-tooling.html">Appendix B: Tooling</a></li>
+<li><a href="../appendices/appendix-c-iot-security-standards-checklist.html">Appendix C: Standards Checklist</a></li>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../references.html">References</a></li>
+</ul></div></nav>
+    </aside>
+    <main class="content">
+      <article><h1 id="chapter-10-lightweight-cryptography-hardware-roots-of-trust-and-post-quantum-readiness">Chapter 10: Lightweight Cryptography, Hardware Roots of Trust, and Post-Quantum Readiness</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing this chapter, you will be able to:</p>
+<ul>
+<li>Select appropriate authenticated encryption and signature algorithms for constrained MCUs, including AES-GCM, ChaCha20-Poly1305, and the finalized <strong>NIST SP 800-232 ASCON</strong> family.</li>
+<li>Demonstrate and remediate embedded cryptographic implementation flaws including entropy starvation, nonce reuse, non-constant-time comparisons, and side-channel power leaks.</li>
+<li>Trace a hardware-anchored Secure Boot chain of trust—including Raspberry Pi signed bootloaders—and contrast Secure Boot with Measured Boot PCR extension.</li>
+<li>Compare Discrete Secure Elements, TPM 2.0, and ARM TrustZone alongside Zero Trust Architecture and NIST Post-Quantum Cryptography (<strong>FIPS 203/204/205</strong>) migration paths.</li>
+</ul>
+<h2 id="10-1-lightweight-cryptography-for-constrained-devices">10.1 Lightweight Cryptography for Constrained Devices</h2>
+<p>Microcontrollers with 32 KB of RAM and tight energy budgets require cryptographic primitives that minimize code footprint, RAM usage, and clock cycles without weakening security margins.</p>
+<figure class="diagram"><img src="../diagrams/charts/fig-10-01-hardware-rot-secure-boot.svg" alt="Figure 10.1: Hardware Root of Trust and Secure Boot Chain"/></figure>
+<p class="fig-caption"><em>Figure 10.1: Hardware Root of Trust and Secure Boot Chain.</em></p>
+<h3 id="10-1-1-authenticated-encryption-aead-and-finalized-nist-sp-800-232-ascon">10.1.1 Authenticated Encryption (AEAD) and Finalized NIST SP 800-232 ASCON</h3>
+<p>Modern embedded protocols mandate Authenticated Encryption with Associated Data (AEAD) to prevent chosen-ciphertext and padding-oracle attacks. In August 2025, NIST finalized <strong>SP 800-232</strong> (<em>Ascon-Based Lightweight Cryptography Standards for Constrained Devices</em>), standardizing a compact 320-bit permutation family designed specifically for small microcontrollers, RFID tags, and battery sensors lacking hardware AES accelerators (<a href="https://csrc.nist.gov/pubs/sp/800/232/final">NIST SP 800-232 Final</a>, <a href="https://www.nist.gov/news-events/news/2025/08/nist-finalizes-lightweight-cryptography-standard-protect-small-devices">NIST News Release</a>):</p>
+<ul>
+<li><strong><code>Ascon-AEAD128</code>:</strong> 128-bit authenticated encryption with low RAM overhead and natural resistance to software timing side channels.</li>
+<li><strong><code>Ascon-Hash256</code>:</strong> 256-bit cryptographic hash reusing the exact same 320-bit permutation core, saving precious flash space on constrained MCUs.</li>
+<li><strong><code>Ascon-XOF128</code> &amp; <code>Ascon-CXOF128</code>:</strong> Extendable-output functions for key derivation and domain-separated pseudorandom generation.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr>
+<th>Primitive / Family</th>
+<th>Role</th>
+<th>Security Level</th>
+<th>Best Embedded Fit</th>
+<th>Key Implementation Requirement</th>
+</tr></thead><tbody>
+<tr><td><strong>AES-128/256-GCM</strong></td><td>AEAD</td><td>128 / 256-bit</td><td>MCUs/SoCs with hardware AES-NI or crypto engines</td><td>Strict unique 96-bit nonces; never reuse <code>(key, nonce)</code></td></tr>
+<tr><td><strong>ChaCha20-Poly1305</strong></td><td>AEAD</td><td>256-bit</td><td>32/64-bit ARM/MIPS CPUs without AES hardware</td><td>Constant-time software ARX operations; unique nonces</td></tr>
+<tr><td><strong>NIST ASCON (SP 800-232)</strong></td><td>AEAD + Hash + XOF</td><td>128-bit AEAD / 256-bit Hash</td><td>Ultra-constrained 8/16/32-bit sensors &amp; RFID</td><td>Single 320-bit permutation minimizes flash &amp; RAM</td></tr>
+<tr><td><strong>Ed25519 / ECDSA P-256</strong></td><td>Digital Signatures</td><td>128-bit classical</td><td>OTA manifests, mTLS device certs, Matter DAC/CASE</td><td>Hardware TRNG for ECDSA nonces; deterministic Ed25519</td></tr>
+<tr><td><strong>ML-KEM / ML-DSA / LMS</strong></td><td>Post-Quantum KEM &amp; Sig</td><td>NIST Levels 1–5</td><td>Long-lived (10–15 yr) IIoT, medical, &amp; OTA bootloaders</td><td>Plan flash/RAM headroom for larger PQC keys &amp; signatures</td></tr>
+</tbody></table></div>
+<h3 id="10-1-2-embedded-cryptographic-pitfalls-and-side-channel-defenses">10.1.2 Embedded Cryptographic Pitfalls and Side-Channel Defenses</h3>
+<ul>
+<li><strong>Entropy Starvation:</strong> Booting without a Hardware True Random Number Generator (TRNG) causes devices to seed PRNGs from predictable boot timers, yielding identical ECDSA nonces or TLS session keys across boots.</li>
+<li><strong>Nonce Reuse:</strong> Reusing a nonce with AES-GCM or AES-CTR cancels the keystream (<code>C1 ^ C2 = P1 ^ P2</code>) and breaks authentication tags completely.</li>
+<li><strong>Timing and Power Side Channels:</strong> Comparing HMAC tags or PINs with standard <code>memcmp()</code> leaks timing side channels; always use constant-time comparisons (<code>hmac.compare_digest</code> / <code>CRYPTO_memcmp</code>). Against physical <strong>SPA/DPA</strong> power analysis and <strong>fault injection</strong> (Chapter 2), use masked crypto implementations, randomized execution jitter, and double-checked signature verification branches:</li>
+</ul>
+<pre><code class="lang-python"># Demonstrating constant-time HMAC tag verification and PCR hash extension
+import hashlib, hmac
+
+def verify_tag(expected_tag: bytes, received_tag: bytes) -&gt; bool:
+    return hmac.compare_digest(expected_tag, received_tag)  # Constant-time
+
+def extend_pcr(current_pcr: bytes, stage_binary: bytes) -&gt; bytes:
+    stage_hash = hashlib.sha256(stage_binary).digest()
+    return hashlib.sha256(current_pcr + stage_hash).digest()</code></pre>
+<h2 id="10-2-hardware-roots-of-trust-and-secure-boot">10.2 Hardware Roots of Trust and Secure Boot</h2>
+<h3 id="10-2-1-immutable-boot-rom-u-boot-and-raspberry-pi-signed-boot">10.2.1 Immutable Boot ROM, U-Boot, and Raspberry Pi Signed Boot</h3>
+<p>A <strong>Hardware Root of Trust (RoT)</strong> begins in mask-programmed Boot ROM coupled with one-time programmable (OTP) eFuses storing the hash of the vendor&#x27;s root public key. On every power-on reset, the Boot ROM verifies the First-Stage Bootloader (FSBL), which verifies the kernel or RTOS image, which in turn verifies the application partition. On <strong>Raspberry Pi 4/5</strong> edge deployments, administrators can lock the EEPROM bootloader to accept only RSA-signed <code>boot.img</code> ramdisks (or signed U-Boot FIT images), halting boot automatically if a microSD card is tampered with offline.</p>
+<h3 id="10-2-2-measured-boot-and-remote-attestation">10.2.2 Measured Boot and Remote Attestation</h3>
+<p>Where Secure Boot enforces local policy (&quot;halt if modified&quot;), <strong>Measured Boot</strong> extends cryptographic hashes of each boot stage into TPM Platform Configuration Registers (<code>PCR_new = SHA256(PCR_old || stage_hash)</code>). A remote cloud verifier challenges the device with a fresh nonce and validates a hardware-signed quote proving the exact firmware running in the field.</p>
+<h2 id="10-3-hardware-isolation-zero-trust-and-post-quantum-readiness">10.3 Hardware Isolation, Zero Trust, and Post-Quantum Readiness</h2>
+<h3 id="10-3-1-comparing-secure-elements-tpm-2-0-and-arm-trustzone">10.3.1 Comparing Secure Elements, TPM 2.0, and ARM TrustZone</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Isolation Technology</th>
+<th>Hardware Footprint</th>
+<th>Primary Strength</th>
+<th>Typical Target Devices</th>
+</tr></thead><tbody>
+<tr><td><strong>Discrete Secure Element</strong> (e.g., ATECC608)</td><td>Dedicated I2C/SPI tamper-resistant IC</td><td>Keys generated &amp; signed on-chip; never exported</td><td>Battery MCUs, Matter locks, smart sensors</td></tr>
+<tr><td><strong>TPM 2.0</strong></td><td>Discrete SPI/LPC chip or firmware TPM</td><td>Measured Boot PCRs, remote attestation quotes, sealed storage</td><td>Edge gateways, Raspberry Pi IIoT nodes, industrial PCs</td></tr>
+<tr><td><strong>ARM TrustZone-M / A</strong></td><td>Integrated CPU Secure vs. Non-Secure worlds</td><td>Zero extra BOM cost; isolates crypto/OTA from network parsers</td><td>Cortex-M33/M55 MCUs, Cortex-A hubs &amp; cameras</td></tr>
+</tbody></table></div>
+<h3 id="10-3-2-zero-trust-architecture-and-post-quantum-cryptography-pqc">10.3.2 Zero Trust Architecture and Post-Quantum Cryptography (PQC)</h3>
+<ul>
+<li><strong>Zero Trust for Autonomous IoT:</strong> Never grant implicit trust based on physical Ethernet port or LAN subnet; require continuous per-session mutual authentication (X.509 mTLS or CASE), least-privilege authorization, and telemetry attestation.</li>
+<li><strong>Post-Quantum Migration (FIPS 203, 204, 205 &amp; LMS/XMSS):</strong> Industrial, automotive, and medical IoT devices often remain deployed for 10–15 years, making them vulnerable to &quot;harvest now, decrypt later&quot; adversaries once cryptographically relevant quantum computers mature. Hardware roots of trust and OTA bootloaders must design for <strong>crypto-agility</strong> today—budgeting extra flash and RAM for NIST-standardized post-quantum key encapsulation (<strong>FIPS 203 ML-KEM</strong>) and signatures (<strong>FIPS 204 ML-DSA</strong>, <strong>FIPS 205 SLH-DSA</strong>), or using compact stateful hash-based signatures (<strong>LMS / XMSS</strong>) for immutable Secure Boot firmware verification.</li>
+</ul>
+<h2 id="review-questions">Review Questions</h2>
+<ol>
+<li>Why does NIST SP 800-232 standardize four ASCON primitives around a single 320-bit permutation, and when is <code>Ascon-AEAD128</code> preferred over AES-GCM?</li>
+<li>Why does reusing a nonce in AES-GCM or AES-CTR destroy message confidentiality and integrity?</li>
+<li>Explain how signed bootloader verification on a Raspberry Pi protects against offline microSD card tampering, and differentiate Secure Boot from Measured Boot with Remote Attestation.</li>
+<li>Why is crypto-agility—and budgeting flash/RAM for FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), or LMS/XMSS—critical for long-lived industrial and medical IoT devices?</li>
+</ol></article>
+      <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+    </main>
+  </div>
+  <script src="../assets/search.js"></script>
+</body>
+</html>
