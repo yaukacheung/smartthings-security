@@ -4,7 +4,8 @@ Welcome to the public, solution-free course portal for **CSCI 465 Smart Things S
 
 ## Directory Structure
 
-- [docs/](docs/index.html) — Complete online HTML edition of *Smart Things Security* (preface, 12 chapters, 16 vector SVG diagrams, 14 labs, 3 appendices, glossary, references, syllabus mapping, and client-side search index). Ready for GitHub Pages via **Settings -> Pages -> Deploy from a branch -> `main` -> `/docs`**.
+- [docs/](docs/index.html) — Complete online HTML edition of *Smart Things Security* (preface, 12 chapters, 16 vector SVG diagrams, 6-module Iso-Mechanica interactive isometric animations, 14 labs, 3 appendices, glossary, references, syllabus mapping, and client-side search index). Ready for GitHub Pages via **Settings -> Pages -> Deploy from a branch -> `main` -> `/docs`**.
+- [interactive/](interactive/smartthings-security-iso-mechanica.html) — Zero-dependency 6-module **Iso-Mechanica** 30° isometric animation studio (also embedded in [docs/interactive/](docs/interactive/smartthings-security-iso-mechanica.html)) illustrating Hardware RoT & Secure Boot, BLE 6.0 Channel Sounding, MQTT 5.0 mTLS & ACLs, RPi API & NGINX Hardening, Signed OTA & Ganache Blockchain Telemetry, and IoT Botnet MUD & Edge AI Defense (Attack vs. Defended toggle, EN / 繁中, Dark / Light, SVG / JSON export).
 - `book/` — Compiled standalone book files: PDF (`Smart Things Security.pdf`), EPUB (`smartthings-security.epub`), and single-file print HTML (`smartthings-security-print.html`).
 - `lectures/` — 14 weekly lecture slide decks (`week-01-lecture.pptx` through `week-07-lecture.pptx`, `week-09-lecture.pptx` through `week-15-lecture.pptx`) synchronized directly to canonical book chapters.
 - `labs/` — 14 weekly hands-on lab guides (`week-01-lab.md` through `week-15-lab.md`) and companion lab slide decks (`week-XX-lab.pptx`).

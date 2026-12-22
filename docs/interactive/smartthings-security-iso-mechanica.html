@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Iso-Mechanica Studio — Smart Things Security</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-elev: #0f172a;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --warn: #f59e0b;
+      --info: #38bdf8;
+      --grid-line: rgba(148, 163, 184, 0.12);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-elev: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.12);
+      --warn: #d97706;
+      --info: #0284c7;
+      --grid-line: rgba(15, 23, 42, 0.08);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .brand-title h1 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .brand-title p { margin: 0; font-size: 0.78rem; color: var(--text-muted); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { opacity: 0.92; }
+    .btn.danger-active { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn.defend-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .module-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(150px, 1fr));
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .mod-tab {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mod-tab:hover { border-color: var(--accent); }
+    .mod-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .mod-tab .ch-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .mod-tab .mod-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    main.workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 18px;
+      padding: 18px 24px 24px;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .stage-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .stage-title-group h2 { margin: 0; font-size: 1rem; }
+    .stage-title-group p { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-switch button.attack.active { background: var(--danger); color: #fff; }
+    .mode-switch button.defend.active { background: var(--accent); color: #fff; }
+
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 470px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(20, 184, 166, 0.08), transparent 65%),
+        var(--bg-panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    svg#iso-stage {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      display: block;
+      user-select: none;
+    }
+    .status-pill {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .status-pill.attack { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+    .status-pill.defend { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .playback-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .speed-group { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); }
+    .speed-group select {
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    .inspector-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .inspector-section {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .inspector-section:last-child { border-bottom: none; flex: 1; display: flex; flex-direction: column; }
+    .inspector-section h3 {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+    .step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .step-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .step-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .step-item.active.attack-step { border-color: var(--danger); background: var(--danger-soft); }
+    .step-item .step-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; }
+    .step-item .step-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+    .telemetry-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 190px;
+      white-space: pre-wrap;
+      color: var(--info);
+    }
+    .kbd-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 10px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    kbd {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, monospace;
+    }
+    @media (max-width: 1080px) {
+      main.workspace { grid-template-columns: 1fr; }
+      .module-bar { grid-template-columns: repeat(3, minmax(170px, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .module-bar { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand-badge">Iso-Mechanica</span>
+      <div class="brand-title">
+        <h1 id="ui-title">Smart Things Security — Isometric Concept Studio</h1>
+        <p id="ui-subtitle">6 Interactive 30° Isometric Attack &amp; Defense Mechanisms · Yau Ka Cheung</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="../index.html" id="btn-home">← Online Book</a>
+      <button class="btn" id="btn-lang" type="button">繁中 / EN</button>
+      <button class="btn" id="btn-theme" type="button">Light Mode</button>
+      <button class="btn" id="btn-export-svg" type="button">Export SVG</button>
+      <button class="btn" id="btn-export-json" type="button">Export JSON</button>
+    </div>
+  </header>
+
+  <nav class="module-bar" id="module-bar" aria-label="Iso-Mechanica Modules"></nav>
+
+  <main class="workspace">
+    <section class="stage-panel">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <h2 id="stage-title"></h2>
+          <p id="stage-subtitle"></p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Simulation Mode">
+          <button type="button" id="mode-attack" class="attack">Attack Path</button>
+          <button type="button" id="mode-defend" class="defend active">Defended Architecture</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <span class="status-pill defend" id="status-pill">DEFENDED</span>
+        <svg id="iso-stage" viewBox="0 0 920 500" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="controls-bar">
+        <div class="playback-group">
+          <button class="btn primary" id="btn-play" type="button">Pause</button>
+          <button class="btn" id="btn-prev" type="button">◀ Prev</button>
+          <button class="btn" id="btn-next" type="button">Next ▶</button>
+          <button class="btn" id="btn-reset" type="button">↺ Reset</button>
+        </div>
+        <div class="speed-group">
+          <label for="speed-select" id="lbl-speed">Speed:</label>
+          <select id="speed-select">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2.0×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector-panel">
+      <div class="inspector-section">
+        <h3 id="lbl-steps">Mechanical Sequence</h3>
+        <ul class="step-list" id="step-list"></ul>
+      </div>
+      <div class="inspector-section">
+        <h3 id="lbl-telemetry">Live Packet &amp; Security Telemetry</h3>
+        <div class="telemetry-box" id="telemetry-box"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="kbd-hint">
+    <span id="ui-shortcuts">Shortcuts: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> Step · <kbd>M</kbd> Attack/Defend · <kbd>1</kbd>–<kbd>6</kbd> Module</span>
+    <span>Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</span>
+  </footer>
+
+  <script>
+  (function () {
+    const COS30 = Math.cos(Math.PI / 6);
+    const SIN30 = 0.5;
+    const ORIGIN_X = 460;
+    const ORIGIN_Y = 128;
+    const SCALE = 58;
+
+    function iso(x, y, z) {
+      return {
+        x: ORIGIN_X + (x - y) * COS30 * SCALE,
+        y: ORIGIN_Y + (x + y) * SIN30 * SCALE - z * SCALE
+      };
+    }
+
+    const UI_TEXT = {
+      en: {
+        title: "Smart Things Security — Isometric Concept Studio",
+        subtitle: "6 Interactive 30° Isometric Attack & Defense Mechanisms · Yau Ka Cheung",
+        home: "← Online Book",
+        attackBtn: "Attack Path",
+        defendBtn: "Defended Architecture",
+        attackPill: "ATTACK SCENARIO — UNPROTECTED",
+        defendPill: "DEFENDED — CONTROLS ACTIVE",
+        play: "▶ Play",
+        pause: "❚❚ Pause",
+        prev: "◀ Prev",
+        next: "Next ▶",
+        reset: "↺ Reset",
+        speed: "Speed:",
+        steps: "Mechanical Sequence",
+        telemetry: "Live Packet & Security Telemetry",
+        light: "Light Mode",
+        dark: "Dark Mode",
+        exportSvg: "Export SVG",
+        exportJson: "Export JSON",
+        gateOpen: "GATE OPEN",
+        gateLocked: "SHIELD LOCKED"
+      },
+      zh: {
+        title: "智慧物聯網安全 — 等距機構動畫工作室",
+        subtitle: "6 組互動式 30° 等距攻防原理模擬 · Yau Ka Cheung",
+        home: "← 返回線上教材",
+        attackBtn: "攻擊路徑",
+        defendBtn: "防禦架構",
+        attackPill: "攻擊情境 — 未啟用防護",
+        defendPill: "防禦模式 — 安全閘門鎖定",
+        play: "▶ 播放",
+        pause: "❚❚ 暫停",
+        prev: "◀ 上一步",
+        next: "下一步 ▶",
+        reset: "↺ 重置",
+        speed: "速度：",
+        steps: "機構步驟序列",
+        telemetry: "即時封包與安全遙測",
+        light: "淺色模式",
+        dark: "深色模式",
+        exportSvg: "匯出 SVG",
+        exportJson: "匯出 JSON",
+        gateOpen: "閘門開啟",
+        gateLocked: "安全鎖定"
+      }
+    };
+
+    const MODULES = [
+      {
+        id: "hw-secure-boot",
+        chapter: "Ch. 2–4 & 10",
+        name: { en: "Hardware RoT & Secure Boot", zh: "硬體信任根與安全啟動" },
+        subtitle: {
+          en: "SPI Flash / Voltage Glitching vs. OTP eFuses, Boot ROM Signature Check & TPM 2.0 PCR",
+          zh: "SPI 快閃記憶體與電壓毛刺攻擊 vs. OTP 熔絲鎖定、安全啟動與 TPM 2.0 度量"
+        },
+        nodes: [
+          { id: "n0", x: 0.2, y: 3.4, z: 0, w: 1.05, d: 1.05, h: 0.72, color: "#0284c7", label: "SPI Flash", sub: "Firmware Image" },
+          { id: "n1", x: 1.8, y: 2.6, z: 0, w: 1.1, d: 1.1, h: 0.95, color: "#0f766e", label: "Boot ROM", sub: "OTP eFuse RoT", gate: true },
+          { id: "n2", x: 3.4, y: 1.8, z: 0, w: 1.05, d: 1.05, h: 0.82, color: "#7c3aed", label: "FSBL / U-Boot", sub: "Stage 1 Verify" },
+          { id: "n3", x: 5.0, y: 1.0, z: 0, w: 1.05, d: 1.05, h: 0.82, color: "#b45309", label: "Kernel + RootFS", sub: "SquashFS / App" },
+          { id: "n4", x: 3.5, y: 3.8, z: 0, w: 1.1, d: 1.1, h: 0.88, color: "#0f766e", label: "TPM 2.0 PCR", sub: "Remote Quote" }
+        ],
+        links: [
+          { from: 0, to: 1, tag: "IMG" },
+          { from: 1, to: 2, tag: "SIG" },
+          { from: 2, to: 3, tag: "BOOT" },
+          { from: 1, to: 4, tag: "PCR" }
+        ],
+        steps: [
+          {
+            linkIdx: 0,
+            title: { en: "1. Flash Read & Physical Probe", zh: "1. 快閃記憶體讀取與硬體探測" },
+            attack: { en: "Attacker clips SOIC-8 SPI flash via flashrom and injects a tampered BusyBox root shell.", zh: "攻擊者以 SOIC-8 夾具讀取 SPI Flash 並寫入遭竄改的後門韌體。" },
+            defend: { en: "Boot ROM reads external flash while JTAG/SWD debug ports are permanently blown in OTP eFuses.", zh: "Boot ROM 讀取外部快閃記憶體，同時 JTAG/SWD 除錯埠已透過 OTP 熔絲永久鎖定。" },
+            logAttack: "[SPI] flashrom -p ch341a_spi -w tampered_fw.bin -> WRITE OK (RDP=0)",
+            logDefend: "[RoT] OTP_JTAG_LOCK=1 | Glitch Detector ARMED | Reading FSBL header..."
+          },
+          {
+            linkIdx: 1,
+            title: { en: "2. Boot ROM Signature Gate", zh: "2. Boot ROM 簽章驗證閘門" },
+            attack: { en: "Crowbar voltage glitch skips branch check; unsigned bootloader executes unchallenged.", zh: "電壓毛刺攻擊跳過條件分支，未簽章開機載入程式直接執行。" },
+            defend: { en: "Hardware glitch detector + Ed25519 signature check against immutable OTP public key hash.", zh: "硬體毛刺偵測器搭配 OTP 公鑰雜湊驗證 Ed25519 數位簽章。" },
+            logAttack: "[GLITCH] Vcc drop 18ns at PC=0x08001A44 -> Signature branch BYPASSED!",
+            logDefend: "[BOOTROM] Ed25519_Verify(FSBL, OTP_PK_HASH) == VALID (double-checked)"
+          },
+          {
+            linkIdx: 2,
+            title: { en: "3. Kernel & SquashFS Chain", zh: "3. 核心與 SquashFS 信任鏈" },
+            attack: { en: "Modified kernel boots with persistent /etc/rc.local implant and open UART root console.", zh: "遭竄改核心啟動持久後門與無密碼 UART root 終端。" },
+            defend: { en: "Signed U-Boot FIT image verifies Linux kernel and read-only SquashFS dm-verity root hash.", zh: "已簽章 U-Boot 驗證 Linux 核心與唯讀 SquashFS dm-verity 根雜湊。" },
+            logAttack: "[UART] /bin/sh: can't access tty; root@iot-node:/# id -> uid=0(root)",
+            logDefend: "[FSBL] FIT SHA-256 + dm-verity root hash MATCH -> Booting hardened kernel"
+          },
+          {
+            linkIdx: 3,
+            title: { en: "4. Measured Boot & Attestation", zh: "4. 度量啟動與遠端證明" },
+            attack: { en: "No hardware attestation exists; cloud backend blindly trusts compromised device identity.", zh: "缺乏硬體遠端證明，雲端無法察覺裝置已被竄改。" },
+            defend: { en: "Each boot stage extends TPM 2.0 PCRs (PCR_new = SHA256(PCR_old || stage_hash)) for cloud quote.", zh: "每個啟動階段將雜湊延伸寫入 TPM 2.0 PCR，提供雲端不可偽造的簽章證明。" },
+            logAttack: "[CLOUD] Device connected with static key -> COMPROMISE UNDETECTED",
+            logDefend: "[TPM2] PCR[0..7] extended -> Quote signed with AK -> Cloud ATTESTED"
+          }
+        ]
+      },
+      {
+        id: "ble-channel-sounding",
+        chapter: "Ch. 5",
+        name: { en: "BLE 6.0 Channel Sounding", zh: "藍牙 6.0 通道探測防中繼" },
+        subtitle: {
+          en: "Smart Door Lock RSSI Relay Attack vs. Encrypted RTT + Phase-Based Ranging (±0.5m)",
+          zh: "智慧門鎖 RSSI 中繼放大攻擊 vs. 加密往返時間 RTT 與相位測距 PBR (±0.5m)"
+        },
+        nodes: [
+          { id: "n0", x: 0.2, y: 2.8, z: 0, w: 1.05, d: 1.05, h: 0.85, color: "#0284c7", label: "Owner Phone", sub: "25m Inside Home" },
+          { id: "n1", x: 1.9, y: 3.4, z: 0, w: 1.0, d: 1.0, h: 0.65, color: "#e11d48", label: "Relay Node A", sub: "Signal Sniffer" },
+          { id: "n2", x: 3.6, y: 2.6, z: 0, w: 1.0, d: 1.0, h: 0.65, color: "#e11d48", label: "Relay Node B", sub: "Amplifier @ Door" },
+          { id: "n3", x: 4.8, y: 1.2, z: 0, w: 1.15, d: 1.15, h: 1.0, color: "#0f766e", label: "BLE 6.0 Lock", sub: "RTT + PBR Engine", gate: true },
+          { id: "n4", x: 2.6, y: 0.6, z: 0, w: 1.0, d: 1.0, h: 0.78, color: "#b45309", label: "Deadbolt", sub: "Physical Relay" }
+        ],
+        links: [
+          { from: 0, to: 1, tag: "ADV" },
+          { from: 1, to: 2, tag: "RELAY" },
+          { from: 2, to: 3, tag: "RTT/PBR" },
+          { from: 3, to: 4, tag: "ACTUATE" }
+        ],
+        steps: [
+          {
+            linkIdx: 0,
+            title: { en: "1. BLE Proximity Challenge", zh: "1. BLE 近距離感應挑戰" },
+            attack: { en: "Relay Node A captures phone BLE packets indoors while owner is 25 meters away.", zh: "中繼節點 A 於屋內 25 公尺處攔截屋主手機的 BLE 訊號。" },
+            defend: { en: "Lock initiates Bluetooth 6.0 Channel Sounding session over LE Secure Connections (P-256 ECDH).", zh: "門鎖透過 LE 安全連線 (P-256 ECDH) 啟動藍牙 6.0 通道探測。" },
+            logAttack: "[BLE] Relay-A captured GATT auth frame | True distance: 25.4m",
+            logDefend: "[BLE 6.0] LE SC (SC=1, MITM=1) established | Starting CS Procedure"
+          },
+          {
+            linkIdx: 1,
+            title: { en: "2. Colluding Radio Relay Bridge", zh: "2. 雙節點無線電中繼橋接" },
+            attack: { en: "Relay A forwards radio signal at high power to Relay B standing directly at the front door.", zh: "中繼 A 將訊號高速轉送至門口的中繼 B 並放大發射強度。" },
+            defend: { en: "Relay bridge unavoidably adds physical propagation + processing nanoseconds to flight time.", zh: "中繼橋接無法縮短光速飛行時間，必然增加額外傳輸延遲。" },
+            logAttack: "[RELAY] Forwarding RF bridge -> Amplified RSSI = -44 dBm (spoofed <1m)",
+            logDefend: "[CS-PHY] Multi-frequency tone exchange across 72 RF channels..."
+          },
+          {
+            linkIdx: 2,
+            title: { en: "3. RTT + PBR Cross-Validation Gate", zh: "3. RTT 與 PBR 交叉驗證閘門" },
+            attack: { en: "Legacy RSSI-only lock sees strong -44 dBm signal and assumes owner is standing at the door.", zh: "舊型僅看 RSSI 強度的門鎖誤判屋主就在門前。" },
+            defend: { en: "Lock cross-checks encrypted RTT time-of-flight (28.1m) against PBR phase shift -> RELAY DETECTED.", zh: "門鎖比對加密 RTT 飛行距離 (28.1m) 與 PBR 相位測距，即時識破中繼攻擊。" },
+            logAttack: "[LOCK] RSSI=-44 dBm >= threshold (-55 dBm) -> PROXIMITY ACCEPTED!",
+            logDefend: "[CS-GATE] RTT_dist=28.1m (>1.5m limit) | Attack Score=HIGH -> REJECT"
+          },
+          {
+            linkIdx: 3,
+            title: { en: "4. Deadbolt Actuation Outcome", zh: "4. 門鎖機械致動結果" },
+            attack: { en: "Physical deadbolt retracts without owner consent, granting unauthorized physical entry.", zh: "實體門閂遭遠端非法開啟，造成物理入侵風險。" },
+            defend: { en: "Deadbolt stays mechanically locked and pushes signed relay-attempt alert to owner app.", zh: "門閂維持機械鎖定，並向屋主手機發送中繼攻擊警示。" },
+            logAttack: "[ACTUATOR] GPIO_BOLT=UNLOCKED -> PHYSICAL BREACH",
+            logDefend: "[ACTUATOR] GPIO_BOLT=LOCKED | Alert logged to Matter Fabric"
+          }
+        ]
+      },
+      {
+        id: "mqtt-mtls-acl",
+        chapter: "Ch. 7",
+        name: { en: "MQTT 5.0 mTLS & ACLs", zh: "MQTT 5.0 雙向 TLS 與 ACL" },
+        subtitle: {
+          en: "Plaintext Port 1883 Topic Hijack vs. X.509 Mutual TLS (:8883) & Per-Device Topic ACLs",
+          zh: "明文 1883 埠主題劫持 vs. X.509 雙向憑證認證 (:8883) 與裝置主題隔離"
+        },
+        nodes: [
+          { id: "n0", x: 0.3, y: 2.2, z: 0, w: 1.05, d: 1.05, h: 0.78, color: "#0284c7", label: "RPi Sensor", sub: "CN=sensor-01" },
+          { id: "n1", x: 0.5, y: 4.1, z: 0, w: 1.0, d: 1.0, h: 0.72, color: "#e11d48", label: "Rogue Node", sub: "No Valid Cert" },
+          { id: "n2", x: 2.6, y: 2.6, z: 0, w: 1.2, d: 1.2, h: 1.02, color: "#0f766e", label: "Mosquitto", sub: "Port 8883 mTLS", gate: true },
+          { id: "n3", x: 4.4, y: 1.6, z: 0, w: 1.05, d: 1.05, h: 0.85, color: "#7c3aed", label: "ACL Engine", sub: "acl.conf Rules" },
+          { id: "n4", x: 5.1, y: 3.4, z: 0, w: 1.05, d: 1.05, h: 0.82, color: "#b45309", label: "Smart Lock", sub: "commands/lock-01" }
+        ],
+        links: [
+          { from: 0, to: 2, tag: "PUB" },
+          { from: 1, to: 2, tag: "ROGUE" },
+          { from: 2, to: 3, tag: "ACL" },
+          { from: 3, to: 4, tag: "CMD" }
+        ],
+        steps: [
+          {
+            linkIdx: 0,
+            title: { en: "1. Sensor Telemetry Publish", zh: "1. 感測器發佈遙測資料" },
+            attack: { en: "RPi sensor publishes plaintext temperature JSON over TCP port 1883 with no TLS.", zh: "樹莓派感測器透過明文 TCP 1883 埠傳送未加密感測資料。" },
+            defend: { en: "RPi presents EC P-256 client certificate (CN=sensor-01) over TLS 1.3 on port 8883.", zh: "樹莓派透過 8883 埠 TLS 1.3 出示 EC P-256 用戶端憑證 (CN=sensor-01)。" },
+            logAttack: "[MQTT:1883] PUBLISH telemetry/sensor-01/temp '{\"c\":23.4}' (PLAINTEXT)",
+            logDefend: "[MQTT:8883] mTLS Handshake OK | Identity mapped -> user='sensor-01'"
+          },
+          {
+            linkIdx: 1,
+            title: { en: "2. Rogue Client Connection", zh: "2. 未授權節點連線嘗試" },
+            attack: { en: "allow_anonymous true permits rogue node to subscribe to '#' wildcard and harvest all topics.", zh: "allow_anonymous true 允許未授權節點訂閱 '#' 萬用字元竊取全區資料。" },
+            defend: { en: "require_certificate true drops rogue client immediately during TLS handshake before MQTT CONNECT.", zh: "require_certificate true 於 TLS 交握階段即直接中斷無憑證連線。" },
+            logAttack: "[MQTT:1883] Rogue CONNECT anonymous -> CONNACK 0x00 | SUB '#'",
+            logDefend: "[TLS:8883] Alert: bad_certificate (Rogue) -> TCP RST DROPPED"
+          },
+          {
+            linkIdx: 2,
+            title: { en: "3. Per-Device Topic ACL Gate", zh: "3. 裝置主題存取控制閘門" },
+            attack: { en: "Without topic ACLs, even a compromised temperature sensor can publish to smart-lock topics.", zh: "缺乏主題 ACL 隔離時，被入侵的溫度感測器可直接向門鎖主題發送指令。" },
+            defend: { en: "acl.conf restricts sensor-01 to write telemetry/sensor-01/# only; cross-device publish denied.", zh: "acl.conf 僅允許 sensor-01 寫入自身遙測路徑，阻擋跨裝置控制。" },
+            logAttack: "[BROKER] ACL=NONE -> Routing commands/lock-01/door='UNLOCK'",
+            logDefend: "[ACL] user 'sensor-01' DENIED write to 'commands/lock-01/door' (RC=0x87)"
+          },
+          {
+            linkIdx: 3,
+            title: { en: "4. Actuator Command Integrity", zh: "4. 致動器指令完整性" },
+            attack: { en: "Smart lock executes injected unlock message; stale replayed messages also accepted.", zh: "智慧門鎖執行偽造開鎖指令，且無訊息過期時間防護。" },
+            defend: { en: "Only authorized controller certificate + MQTT 5.0 Message Expiry Interval can reach lock-01.", zh: "僅授權控制器憑證搭配 MQTT 5.0 訊息過期時間可送達門鎖。" },
+            logAttack: "[LOCK-01] Executed UNLOCK from untrusted publisher!",
+            logDefend: "[LOCK-01] Isolated | Expiry=30s | Only signed controller accepted"
+          }
+        ]
+      },
+      {
+        id: "rpi-api-nginx",
+        chapter: "Ch. 8",
+        name: { en: "RPi API & NGINX Hardening", zh: "樹莓派 API 與 NGINX 防護" },
+        subtitle: {
+          en: "NoSQL Injection ($ne) & Mass Assignment vs. NGINX TLS Proxy, Joi Validation & JWT",
+          zh: "NoSQL 注入 ($ne) 與大量賦值 vs. NGINX TLS 反向代理、Joi 驗證與 JWT"
+        },
+        nodes: [
+          { id: "n0", x: 0.2, y: 3.3, z: 0, w: 1.0, d: 1.0, h: 0.76, color: "#0284c7", label: "HTTP Client", sub: "App / Attacker" },
+          { id: "n1", x: 1.8, y: 2.6, z: 0, w: 1.15, d: 1.15, h: 0.98, color: "#0f766e", label: "NGINX Proxy", sub: "TLS + HSTS :443", gate: true },
+          { id: "n2", x: 3.5, y: 1.9, z: 0, w: 1.1, d: 1.1, h: 0.9, color: "#7c3aed", label: "Hapi / Express", sub: "Joi + JWT Auth" },
+          { id: "n3", x: 5.1, y: 1.2, z: 0, w: 1.05, d: 1.05, h: 0.84, color: "#b45309", label: "MongoDB", sub: "127.0.0.1 Only" },
+          { id: "n4", x: 3.3, y: 3.9, z: 0, w: 1.0, d: 1.0, h: 0.72, color: "#0284c7", label: "Heartbeat", sub: "RPi /heartbeat" }
+        ],
+        links: [
+          { from: 0, to: 1, tag: "HTTPS" },
+          { from: 1, to: 2, tag: "PROXY" },
+          { from: 2, to: 3, tag: "DB" },
+          { from: 4, to: 1, tag: "200 OK" }
+        ],
+        steps: [
+          {
+            linkIdx: 0,
+            title: { en: "1. NGINX TLS & Method Gate", zh: "1. NGINX TLS 與方法限制閘門" },
+            attack: { en: "Client hits Node.js port 3001 directly over HTTP with open CORS origin: ['*'] and PUT/DELETE.", zh: "攻擊者繞過代理直連 HTTP 3001 埠，並濫用寬鬆 CORS 與未限制 HTTP 方法。" },
+            defend: { en: "NGINX redirects 80→443 (301), adds HSTS/nosniff/SAMEORIGIN, and enforces limit_except GET POST.", zh: "NGINX 強制 80→443 重導向、加入 HSTS/nosniff 標頭並限制僅允許 GET/POST。" },
+            logAttack: "[HTTP:3001] DELETE /api/sensors/all | CORS: * | No TLS",
+            logDefend: "[NGINX:443] TLSv1.3 OK | HSTS active | limit_except GET POST enforced"
+          },
+          {
+            linkIdx: 1,
+            title: { en: "2. Joi Schema & JWT Validation", zh: "2. Joi 結構驗證與 JWT 授權" },
+            attack: { en: "Payload {\"deviceId\":{\"$ne\":\"\"}, \"role\":\"admin\"} bypasses unvalidated Hapi/Express route.", zh: "惡意酬載透過 $ne 運算子與額外 role 欄位繞過未驗證路由。" },
+            defend: { en: "Joi strips unknown keys & enforces strict string/number types; JWT checks algorithm HS256 & exp.", zh: "Joi 嚴格驗證欄位型別並過濾未知屬性；JWT 驗證演算法與有效期限。" },
+            logAttack: "[API] new SensorData(req.payload) -> Mass Assignment + NoSQL operator!",
+            logDefend: "[JOI] 400 Bad Request: 'deviceId' must be a string; '$ne' REJECTED"
+          },
+          {
+            linkIdx: 2,
+            title: { en: "3. MongoDB Isolation & Error Hygiene", zh: "3. MongoDB 隔離與錯誤處理" },
+            attack: { en: "MongoDB executes injected query and raw 500 stack trace leaks internal file paths.", zh: "MongoDB 執行注入查詢，且未處理錯誤回傳完整堆疊與路徑。" },
+            defend: { en: "MongoDB binds strictly to 127.0.0.1 with auth; API returns generic 500 JSON without stack traces.", zh: "MongoDB 僅監聽本機 127.0.0.1 並啟用驗證；API 僅回傳泛用錯誤訊息。" },
+            logAttack: "[MONGO] Returned 1,420 tenant records + Node.js stack trace leaked",
+            logDefend: "[MONGO] Parameterized insert OK | Bound 127.0.0.1 | Zero info leak"
+          },
+          {
+            linkIdx: 3,
+            title: { en: "4. Automated RPi Heartbeat Monitor", zh: "4. 樹莓派自動化心跳監控" },
+            attack: { en: "Silent API crash or DoS flood goes unnoticed due to missing rate limiter and health checks.", zh: "缺乏速率限制與健康檢查，服務中斷無法即時告警。" },
+            defend: { en: "Rate limiter caps 100 req/min per IP while RPi Python probe verifies /heartbeat (200 OK).", zh: "速率限制每分鐘 100 次請求，樹莓派定時探測 /heartbeat 確保服務可用。" },
+            logAttack: "[OPS] Flood exhausted event loop -> Service DOWN (unmonitored)",
+            logDefend: "[NGINX] GET /heartbeat -> 200 OK | Rate-limit 100/min active"
+          }
+        ]
+      },
+      {
+        id: "ota-ganache-blockchain",
+        chapter: "Ch. 9",
+        name: { en: "Signed OTA & Ganache IoT", zh: "簽章 OTA 與 Ganache 區塊鏈" },
+        subtitle: {
+          en: "OTA Downgrade & Unguarded Contract vs. Ed25519 SUIT, Anti-Rollback & onlyAuthorizedSensor",
+          zh: "OTA 降級重放與無權限合約 vs. Ed25519 SUIT、防降級計數器與授權感測器修飾符"
+        },
+        nodes: [
+          { id: "n0", x: 0.2, y: 3.1, z: 0, w: 1.05, d: 1.05, h: 0.78, color: "#0284c7", label: "RPi web3.py", sub: "Sensor + OTA Agent" },
+          { id: "n1", x: 1.9, y: 2.4, z: 0, w: 1.1, d: 1.1, h: 0.92, color: "#7c3aed", label: "Ganache RPC", sub: "127.0.0.1:7545" },
+          { id: "n2", x: 3.5, y: 1.7, z: 0, w: 1.15, d: 1.15, h: 1.0, color: "#0f766e", label: "Solidity SC", sub: "onlyAuthorizedSensor", gate: true },
+          { id: "n3", x: 5.0, y: 1.0, z: 0, w: 1.05, d: 1.05, h: 0.82, color: "#b45309", label: "React Web3 UI", sub: "getLastTemperature()" },
+          { id: "n4", x: 2.3, y: 4.1, z: 0, w: 1.1, d: 1.1, h: 0.85, color: "#0f766e", label: "SUIT OTA A/B", sub: "Ed25519 + OTP Fuse" }
+        ],
+        links: [
+          { from: 0, to: 1, tag: "TX" },
+          { from: 1, to: 2, tag: "EVM" },
+          { from: 2, to: 3, tag: "VIEW" },
+          { from: 0, to: 4, tag: "OTA" }
+        ],
+        steps: [
+          {
+            linkIdx: 0,
+            title: { en: "1. RPi Sensor Telemetry TX", zh: "1. 樹莓派感測交易送出" },
+            attack: { en: "Unauthorized account[1] submits spoofed 999°C reading to Ganache RPC endpoint.", zh: "未授權帳號 account[1] 向 Ganache RPC 送出偽造的 999°C 異常讀值。" },
+            defend: { en: "Authorized RPi sensor (accounts[0]) submits signed storeTemperature(24) tx and awaits receipt.", zh: "已授權樹莓派節點送出 storeTemperature(24) 交易並等待區塊收據。" },
+            logAttack: "[WEB3] accounts[1] -> storeTemperature(999) sent to :7545",
+            logDefend: "[WEB3] accounts[0] -> storeTemperature(24) | tx=0x9a3f... mined"
+          },
+          {
+            linkIdx: 1,
+            title: { en: "2. Smart Contract Access Gate", zh: "2. 智慧合約存取控制閘門" },
+            attack: { en: "Unguarded tutorial contract accepts any msg.sender, overwriting immutable ledger state.", zh: "未加修飾符的合約接受任意呼叫者，汙染鏈上遙測紀錄。" },
+            defend: { en: "TemperatureStorage.sol enforces onlyAuthorizedSensor + bounds (-50..150°C), reverting accounts[1].", zh: "TemperatureStorage.sol 強制 onlyAuthorizedSensor 與實體範圍檢查，拒絕非法寫入。" },
+            logAttack: "[EVM] lastTemperature OVERWRITTEN to 999 C by attacker!",
+            logDefend: "[EVM] REVERT: 'Caller is not an authorized IoT sensor' | Bounds OK"
+          },
+          {
+            linkIdx: 2,
+            title: { en: "3. React.js Zero-Gas Read & Merkle Root", zh: "3. React 零 Gas 查詢與梅克爾根" },
+            attack: { en: "Python True/False typo breaks JS ABI, and raw private health telemetry leaks publicly on-chain.", zh: "Python 布林值誤植導致 JS ABI 語法錯誤，且敏感原始資料直接裸露上鏈。" },
+            defend: { en: "Valid JS true/false ABI calls getLastTemperature().call(); production anchors off-chain Merkle roots.", zh: "正確 JS ABI 執行零 Gas 查詢；正式環境採離鏈加密資料庫＋梅克爾根上鏈。" },
+            logAttack: "[REACT] SyntaxError: True is not defined | Raw PII exposed on ledger",
+            logDefend: "[REACT] getLastTemperature().call() -> '24 °C' | Readings: 12"
+          },
+          {
+            linkIdx: 3,
+            title: { en: "4. Ed25519 SUIT OTA & Anti-Rollback", zh: "4. Ed25519 SUIT 簽章與防降級" },
+            attack: { en: "Attacker replays older validly signed v1 firmware over HTTPS CDN to reintroduce patched RCE.", zh: "攻擊者重放舊版已簽章 v1 韌體，使裝置降級回含漏洞版本。" },
+            defend: { en: "Installer checks Ed25519 manifest, SHA-256 hash, and security_version > OTP counter on A/B slot.", zh: "更新程式驗證 Ed25519 清單、SHA-256 與單調遞增計數器，並採 A/B 分區防變磚。" },
+            logAttack: "[OTA] Flashed legacy v1.0 image -> Old CVE reintroduced!",
+            logDefend: "[OTA] REJECTED v1 <= OTP_COUNTER(2) | Valid v2 verified on Slot B"
+          }
+        ]
+      },
+      {
+        id: "botnet-mud-edge-ai",
+        chapter: "Ch. 11–12",
+        name: { en: "Botnet Kill Chain & Edge AI", zh: "殭屍網路攔截與邊緣 AI" },
+        subtitle: {
+          en: "Mirai / Raptor Train Scan & Loader vs. RFC 8520 MUD, RPi TFLite & Volatile-First IR",
+          zh: "Mirai / Raptor Train 掃描載入 vs. RFC 8520 MUD 白名單、樹莓派邊緣 AI 與揮發性應變"
+        },
+        nodes: [
+          { id: "n0", x: 0.2, y: 3.3, z: 0, w: 1.05, d: 1.05, h: 0.78, color: "#e11d48", label: "Botnet Scanner", sub: "SYN :23 / :2323" },
+          { id: "n1", x: 1.8, y: 2.5, z: 0, w: 1.15, d: 1.15, h: 0.98, color: "#0f766e", label: "MUD Gateway", sub: "RFC 8520 Allowlist", gate: true },
+          { id: "n2", x: 3.4, y: 1.8, z: 0, w: 1.05, d: 1.05, h: 0.85, color: "#0284c7", label: "RPi Edge AI", sub: "SHA-256 TFLite" },
+          { id: "n3", x: 5.0, y: 1.1, z: 0, w: 1.05, d: 1.05, h: 0.82, color: "#7c3aed", label: "Quarantine VLAN", sub: "Volatile-First IR" },
+          { id: "n4", x: 3.3, y: 3.9, z: 0, w: 1.05, d: 1.05, h: 0.8, color: "#b45309", label: "SBOM / VEX", sub: "EU CRA 24h Report" }
+        ],
+        links: [
+          { from: 0, to: 1, tag: "SYN" },
+          { from: 1, to: 2, tag: "FLOW" },
+          { from: 2, to: 3, tag: "ISOLATE" },
+          { from: 3, to: 4, tag: "AUDIT" }
+        ],
+        steps: [
+          {
+            linkIdx: 0,
+            title: { en: "1. Stateless Scan & Multi-Arch Loader", zh: "1. 無狀態掃描與多架構載入器" },
+            attack: { en: "Mirai/Raptor Train brute-forces default password on port 23 and fetches ARM bot from hxxp://198[.]51[.]100[.]42/bins/bot[.]arm.", zh: "Mirai 暴力破解預設密碼並自惡意中繼站下載 ARM 架構殭屍程式。" },
+            defend: { en: "No universal default passwords (ETSI EN 303 645); Telnet disabled; RFC 8520 MUD blocks non-allowlisted egress.", zh: "禁用出廠預設密碼與 Telnet，並由 RFC 8520 MUD 封鎖白名單以外的外連。" },
+            logAttack: "[SCAN] TCP SYN :23 -> Login admin:admin -> wget bot.arm -> RAM exec",
+            logDefend: "[MUD] DROP outbound TCP :23 & hxxp://198[.]51[.]100[.]42 (Default DENY)"
+          },
+          {
+            linkIdx: 1,
+            title: { en: "2. RPi Edge AI Anomaly Detection", zh: "2. 樹莓派邊緣 AI 異常偵測" },
+            attack: { en: "Infected node unlinks /tmp binary and launches UDP/GRE DDoS flood undetected on flat LAN.", zh: "受感染節點刪除 /tmp 執行檔駐留記憶體，於扁平內網發動 DDoS 洪水攻擊。" },
+            defend: { en: "RPi verifies .tflite SHA-256 hash before inference and ML IDS flags SYN/ACK burst anomaly locally.", zh: "樹莓派驗證 .tflite 模型雜湊後本地推論，即時偵測異常連線特徵。" },
+            logAttack: "[BOT] Unlinked /tmp/bot | Flooding target at 120k pps",
+            logDefend: "[EDGE-AI] Model SHA-256 OK | Flow anomaly score=0.98 (Botnet Scan)"
+          },
+          {
+            linkIdx: 2,
+            title: { en: "3. Volatile-First Quarantine IR", zh: "3. 揮發性優先隔離事件應變" },
+            attack: { en: "Responder power-cycles camera first, destroying volatile RAM evidence while EoL flaw remains.", zh: "應變人員直接斷電重啟，導致記憶體內惡意程式證據完全遺失。" },
+            defend: { en: "Move host to Quarantine VLAN without rebooting; capture PCAP & /proc/<pid>/exe, then reflash signed firmware.", zh: "先移入隔離 VLAN 保留電源，擷取 PCAP 與 /proc 證據後再重刷簽章韌體。" },
+            logAttack: "[IR] Device rebooted -> Volatile malware wiped -> Re-infected in 4 min",
+            logDefend: "[IR] Moved to VLAN 99 | Dumped /proc/842/exe + PCAP -> Signed reflash"
+          },
+          {
+            linkIdx: 3,
+            title: { en: "4. SBOM / VEX & 2026 CRA Compliance", zh: "4. SBOM / VEX 與 2026 CRA 合規" },
+            attack: { en: "Vendor lacks asset inventory and misses mandatory 24-hour active-exploit regulatory reporting.", zh: "廠商缺乏元件清單與漏洞通報機制，違反法規 24 小時通報時限。" },
+            defend: { en: "CycloneDX SBOM + VEX pinpoints affected BusyBox/OpenSSL version and triggers EU CRA 24h advisory.", zh: "透過 CycloneDX SBOM 與 VEX 快速定位受影響套件，符合 EU CRA 24 小時通報規範。" },
+            logAttack: "[COMPLIANCE] Unknown firmware libs -> Unpatched fleet exposure",
+            logDefend: "[SBOM] CycloneDX 1.5 + VEX matched CVE -> Fleet OTA patch queued"
+          }
+        ]
+      }
+    ];
+
+    let state = {
+      modIdx: 0,
+      mode: "defend",
+      stepIdx: 0,
+      playing: true,
+      speed: 1.0,
+      lang: "en",
+      theme: "dark",
+      t: 0,
+      gearAngle: 0
+    };
+
+    const svgEl = document.getElementById("iso-stage");
+    const modBar = document.getElementById("module-bar");
+    const stepList = document.getElementById("step-list");
+    const telemetryBox = document.getElementById("telemetry-box");
+    const stageTitle = document.getElementById("stage-title");
+    const stageSubtitle = document.getElementById("stage-subtitle");
+    const statusPill = document.getElementById("status-pill");
+    const btnPlay = document.getElementById("btn-play");
+    const btnModeAttack = document.getElementById("mode-attack");
+    const btnModeDefend = document.getElementById("mode-defend");
+
+    function svgTag(tag, attrs, text) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function shadeColor(hex, factor) {
+      const n = parseInt(hex.replace("#", ""), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function drawIsoPrism(parent, node, isActive, isGateLocked) {
+      const { x, y, z, w, d, h, color, label, sub, gate } = node;
+      const p000 = iso(x, y, z);
+      const p100 = iso(x + w, y, z);
+      const p110 = iso(x + w, y + d, z);
+      const p010 = iso(x, y + d, z);
+      const p001 = iso(x, y, z + h);
+      const p101 = iso(x + w, y, z + h);
+      const p111 = iso(x + w, y + d, z + h);
+      const p011 = iso(x, y + d, z + h);
+
+      const g = svgTag("g", { class: "iso-node" });
+
+      // Soft ground shadow
+      const shPts = [p000, p100, p110, p010].map(p => `${(p.x + 4).toFixed(1)},${(p.y + 7).toFixed(1)}`).join(" ");
+      g.appendChild(svgTag("polygon", { points: shPts, fill: "rgba(0,0,0,0.28)" }));
+
+      const baseCol = (gate && state.mode === "attack") ? "#e11d48" : color;
+      const strokeCol = isActive ? (state.mode === "attack" ? "#fb7185" : "#2dd4bf") : "rgba(255,255,255,0.25)";
+      const strokeW = isActive ? 2.6 : 1.1;
+
+      const leftPts = [p010, p110, p111, p011].map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const rightPts = [p100, p110, p111, p101].map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const topPts = [p001, p101, p111, p011].map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+      g.appendChild(svgTag("polygon", { points: leftPts, fill: shadeColor(baseCol, 0.72), stroke: strokeCol, "stroke-width": strokeW }));
+      g.appendChild(svgTag("polygon", { points: rightPts, fill: shadeColor(baseCol, 0.55), stroke: strokeCol, "stroke-width": strokeW }));
+      g.appendChild(svgTag("polygon", { points: topPts, fill: shadeColor(baseCol, 1.05), stroke: strokeCol, "stroke-width": strokeW }));
+
+      const topCenter = iso(x + w / 2, y + d / 2, z + h);
+      if (gate) {
+        // Mechanical gear / security valve on top face
+        const gearG = svgTag("g", {
+          id: "active-gear",
+          transform: `translate(${topCenter.x.toFixed(1)},${(topCenter.y - 4).toFixed(1)})`
+        });
+        const ringColor = isGateLocked ? "#5eead4" : "#fda4af";
+        gearG.appendChild(svgTag("circle", { cx: 0, cy: 0, r: 15, fill: "rgba(15,23,42,0.75)", stroke: ringColor, "stroke-width": 2.2, "stroke-dasharray": "5 3" }));
+        gearG.appendChild(svgTag("circle", { cx: 0, cy: 0, r: 6, fill: ringColor }));
+        g.appendChild(gearG);
+
+        const badgeTxt = isGateLocked ? UI_TEXT[state.lang].gateLocked : UI_TEXT[state.lang].gateOpen;
+        const badgeBg = isGateLocked ? "#0f766e" : "#be123c";
+        g.appendChild(svgTag("rect", { x: topCenter.x - 44, y: topCenter.y - 40, width: 88, height: 18, rx: 9, fill: badgeBg }));
+        g.appendChild(svgTag("text", {
+          x: topCenter.x, y: topCenter.y - 28,
+          "text-anchor": "middle", fill: "#ffffff", "font-size": 9.5, "font-weight": 700
+        }, badgeTxt));
+      }
+
+      const labelPos = iso(x + w / 2, y + d + 0.35, z);
+      const textColor = state.theme === "dark" ? "#f1f5f9" : "#0f172a";
+      const subColor = state.theme === "dark" ? "#94a3b8" : "#475569";
+      g.appendChild(svgTag("text", {
+        x: labelPos.x, y: labelPos.y + 12,
+        "text-anchor": "middle", fill: textColor, "font-size": 12.5, "font-weight": 700
+      }, label));
+      g.appendChild(svgTag("text", {
+        x: labelPos.x, y: labelPos.y + 26,
+        "text-anchor": "middle", fill: subColor, "font-size": 10.5
+      }, sub));
+
+      parent.appendChild(g);
+    }
+
+    function nodeCenter(node) {
+      return iso(node.x + node.w / 2, node.y + node.d / 2, node.z + node.h * 0.55);
+    }
+
+    function renderStage() {
+      const mod = MODULES[state.modIdx];
+      const curStep = mod.steps[state.stepIdx];
+      svgEl.innerHTML = "";
+
+      const defs = svgTag("defs");
+      const glow = svgTag("filter", { id: "token-glow", x: "-50%", y: "-50%", width: "200%", height: "200%" });
+      glow.appendChild(svgTag("feGaussianBlur", { stdDeviation: "3.5", result: "blur" }));
+      const merge = svgTag("feMerge");
+      merge.appendChild(svgTag("feMergeNode", { in: "blur" }));
+      merge.appendChild(svgTag("feMergeNode", { in: "SourceGraphic" }));
+      glow.appendChild(merge);
+      defs.appendChild(glow);
+      svgEl.appendChild(defs);
+
+      // Isometric base grid
+      const gridG = svgTag("g", { stroke: state.theme === "dark" ? "rgba(148,163,184,0.13)" : "rgba(15,23,42,0.09)", "stroke-width": 1 });
+      for (let i = 0; i <= 6; i++) {
+        const a = iso(i, 0, 0), b = iso(i, 5, 0);
+        gridG.appendChild(svgTag("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+      }
+      for (let j = 0; j <= 5; j++) {
+        const a = iso(0, j, 0), b = iso(6, j, 0);
+        gridG.appendChild(svgTag("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+      }
+      svgEl.appendChild(gridG);
+
+      // Draw conduits/links first
+      const linkG = svgTag("g");
+      mod.links.forEach((lnk, idx) => {
+        const a = nodeCenter(mod.nodes[lnk.from]);
+        const b = nodeCenter(mod.nodes[lnk.to]);
+        const active = idx === curStep.linkIdx;
+        const col = active
+          ? (state.mode === "attack" ? "#f43f5e" : "#14b8a6")
+          : (state.theme === "dark" ? "#475569" : "#94a3b8");
+        linkG.appendChild(svgTag("line", {
+          x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+          stroke: col, "stroke-width": active ? 4 : 2.2,
+          "stroke-dasharray": active ? "8 5" : "4 4",
+          opacity: active ? 1 : 0.65
+        }));
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 - 10;
+        linkG.appendChild(svgTag("rect", { x: mx - 24, y: my - 10, width: 48, height: 16, rx: 4, fill: state.theme === "dark" ? "#0f172a" : "#ffffff", stroke: col, "stroke-width": 1 }));
+        linkG.appendChild(svgTag("text", { x: mx, y: my + 2, "text-anchor": "middle", fill: col, "font-size": 9.5, "font-weight": 700 }, lnk.tag));
+      });
+      svgEl.appendChild(linkG);
+
+      // Depth-sort isometric nodes by (x + y) painter's algorithm
+      const sorted = mod.nodes.map((n, i) => ({ n, i })).sort((a, b) => (a.n.x + a.n.y) - (b.n.x + b.n.y));
+      const activeLink = mod.links[curStep.linkIdx];
+      sorted.forEach(({ n, i }) => {
+        const isActive = i === activeLink.from || i === activeLink.to;
+        drawIsoPrism(svgEl, n, isActive, state.mode === "defend");
+      });
+
+      // Animated packet token layer
+      const tokenG = svgTag("g", { id: "packet-token", filter: "url(#token-glow)" });
+      const tokCol = state.mode === "attack" ? "#fb7185" : "#2dd4bf";
+      tokenG.appendChild(svgTag("circle", { cx: 0, cy: 0, r: 9, fill: tokCol, stroke: "#ffffff", "stroke-width": 2 }));
+      svgEl.appendChild(tokenG);
+      updateTokenPosition();
+    }
+
+    function updateTokenPosition() {
+      const mod = MODULES[state.modIdx];
+      const lnk = mod.links[mod.steps[state.stepIdx].linkIdx];
+      const a = nodeCenter(mod.nodes[lnk.from]);
+      const b = nodeCenter(mod.nodes[lnk.to]);
+      const tok = document.getElementById("packet-token");
+      if (tok) {
+        const x = a.x + (b.x - a.x) * state.t;
+        const y = a.y + (b.y - a.y) * state.t;
+        tok.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      }
+      const gear = document.getElementById("active-gear");
+      if (gear) {
+        const base = gear.getAttribute("transform").split(" rotate")[0];
+        gear.setAttribute("transform", `${base} rotate(${state.gearAngle.toFixed(1)})`);
+      }
+    }
+
+    function renderUI() {
+      const t = UI_TEXT[state.lang];
+      const mod = MODULES[state.modIdx];
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("btn-home").textContent = t.home;
+      document.getElementById("btn-theme").textContent = state.theme === "dark" ? t.light : t.dark;
+      document.getElementById("btn-export-svg").textContent = t.exportSvg;
+      document.getElementById("btn-export-json").textContent = t.exportJson;
+      document.getElementById("lbl-speed").textContent = t.speed;
+      document.getElementById("lbl-steps").textContent = t.steps;
+      document.getElementById("lbl-telemetry").textContent = t.telemetry;
+      btnModeAttack.textContent = t.attackBtn;
+      btnModeDefend.textContent = t.defendBtn;
+      btnPlay.textContent = state.playing ? t.pause : t.play;
+      document.getElementById("btn-prev").textContent = t.prev;
+      document.getElementById("btn-next").textContent = t.next;
+      document.getElementById("btn-reset").textContent = t.reset;
+
+      stageTitle.textContent = `${mod.chapter} · ${mod.name[state.lang]}`;
+      stageSubtitle.textContent = mod.subtitle[state.lang];
+
+      statusPill.className = `status-pill ${state.mode}`;
+      statusPill.textContent = state.mode === "attack" ? t.attackPill : t.defendPill;
+      btnModeAttack.classList.toggle("active", state.mode === "attack");
+      btnModeDefend.classList.toggle("active", state.mode === "defend");
+
+      // Render module tabs
+      modBar.innerHTML = "";
+      MODULES.forEach((m, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `mod-tab${idx === state.modIdx ? " active" : ""}`;
+        b.innerHTML = `<span class="ch-tag">${m.chapter}</span><span class="mod-name">${m.name[state.lang]}</span>`;
+        b.addEventListener("click", () => {
+          state.modIdx = idx;
+          state.stepIdx = 0;
+          state.t = 0;
+          renderUI();
+          renderStage();
+        });
+        modBar.appendChild(b);
+      });
+
+      // Render step list
+      stepList.innerHTML = "";
+      mod.steps.forEach((st, idx) => {
+        const li = document.createElement("li");
+        li.className = `step-item${idx === state.stepIdx ? " active" : ""}${state.mode === "attack" ? " attack-step" : ""}`;
+        const desc = state.mode === "attack" ? st.attack[state.lang] : st.defend[state.lang];
+        li.innerHTML = `<div class="step-head"><span>${st.title[state.lang]}</span></div><div class="step-desc">${desc}</div>`;
+        li.addEventListener("click", () => {
+          state.stepIdx = idx;
+          state.t = 0;
+          renderUI();
+          renderStage();
+        });
+        stepList.appendChild(li);
+      });
+
+      // Telemetry log up to active step
+      const logs = mod.steps.slice(0, state.stepIdx + 1).map((st, idx) => {
+        const prefix = `[Step ${idx + 1}/${mod.steps.length}] `;
+        return prefix + (state.mode === "attack" ? st.logAttack : st.logDefend);
+      });
+      telemetryBox.textContent = logs.join("\n\n");
+    }
+
+    let lastTs = 0;
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (state.playing) {
+        state.t += dt * 0.42 * state.speed;
+        state.gearAngle = (state.gearAngle + dt * (state.mode === "defend" ? 38 : 110) * state.speed) % 360;
+        if (state.t >= 1) {
+          state.t = 0;
+          state.stepIdx = (state.stepIdx + 1) % MODULES[state.modIdx].steps.length;
+          renderUI();
+          renderStage();
+        } else {
+          updateTokenPosition();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    btnPlay.addEventListener("click", () => { state.playing = !state.playing; renderUI(); });
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      const len = MODULES[state.modIdx].steps.length;
+      state.stepIdx = (state.stepIdx - 1 + len) % len;
+      state.t = 0;
+      renderUI();
+      renderStage();
+    });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const len = MODULES[state.modIdx].steps.length;
+      state.stepIdx = (state.stepIdx + 1) % len;
+      state.t = 0;
+      renderUI();
+      renderStage();
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      state.stepIdx = 0;
+      state.t = 0;
+      renderUI();
+      renderStage();
+    });
+    btnModeAttack.addEventListener("click", () => { state.mode = "attack"; state.t = 0; renderUI(); renderStage(); });
+    btnModeDefend.addEventListener("click", () => { state.mode = "defend"; state.t = 0; renderUI(); renderStage(); });
+    document.getElementById("speed-select").addEventListener("change", (e) => { state.speed = parseFloat(e.target.value) || 1.0; });
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "zh" : "en";
+      renderUI();
+      renderStage();
+    });
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      renderUI();
+      renderStage();
+    });
+    document.getElementById("btn-export-svg").addEventListener("click", () => {
+      const blob = new Blob([svgEl.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `iso-mechanica-${MODULES[state.modIdx].id}-${state.mode}.svg`;
+      a.click();
+    });
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const mod = MODULES[state.modIdx];
+      const payload = {
+        studio: "Smart Things Security Iso-Mechanica",
+        author: "Yau Ka Cheung",
+        module: mod.id,
+        chapter: mod.chapter,
+        mode: state.mode,
+        activeStep: state.stepIdx + 1,
+        steps: mod.steps
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `iso-mechanica-${mod.id}-${state.mode}.json`;
+      a.click();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.code === "Space") { e.preventDefault(); state.playing = !state.playing; renderUI(); }
+      else if (e.key === "ArrowRight") { document.getElementById("btn-next").click(); }
+      else if (e.key === "ArrowLeft") { document.getElementById("btn-prev").click(); }
+      else if (e.key.toLowerCase() === "m") {
+        state.mode = state.mode === "defend" ? "attack" : "defend";
+        state.t = 0;
+        renderUI();
+        renderStage();
+      } else if (e.key >= "1" && e.key <= "6") {
+        state.modIdx = parseInt(e.key, 10) - 1;
+        state.stepIdx = 0;
+        state.t = 0;
+        renderUI();
+        renderStage();
+      }
+    });
+
+    renderUI();
+    renderStage();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
